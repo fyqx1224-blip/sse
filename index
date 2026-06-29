@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>八字深度解读｜甲木坤造·甲寅日·寒土藏春</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body {
+  background:#020503 !important;
+  color:#ffffff;
+  font-family:'Noto Serif SC',serif; 
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* ── 甲木主题变量 (翠绿/自然/木火通明) ── */
+:root {
+  --p:   #5AB86C;
+  --pb:  #7ADE94;
+  --pd:  rgba(90,184,108,0.16);
+  --pg:  rgba(90,184,108,0.32);
+  --bg:  #020503;
+  --bg2: #050A06;
+  --trans: 1.2s cubic-bezier(0.4,0,0.2,1);
+  
+  /* 五行专属色阶 */
+  --wood: #7ADE94; 
+  --fire: #E86C4F; 
+  --earth:#C4B094; 
+  --metal:#D0D6DF; 
+  --water:#60A8F0;
+}
+
+/* ── 动态背景层 ── */
+#bgCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+body::before {
+  content:''; position:fixed; inset:0;
+  background-image:
+    radial-gradient(ellipse at 22% 48%, rgba(90,184,108,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 76% 22%, rgba(122,222,148,0.05) 0%, transparent 55%),
+    radial-gradient(ellipse at 52% 80%, rgba(30,80,40,0.06) 0%, transparent 50%);
+  pointer-events:none; z-index:1;
+}
+body::after {
+  content:''; position:fixed; inset:-200%;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.35; pointer-events:none; z-index:2;
+  animation:grain 0.5s steps(1) infinite;
+}
+
+@keyframes grain {
+  0%,100%{transform:translate(0,0)}10%{transform:translate(-2%,-3%)}20%{transform:translate(3%,2%)}
+  30%{transform:translate(-1%,4%)}40%{transform:translate(2%,-1%)}50%{transform:translate(-3%,2%)}
+  60%{transform:translate(1%,-2%)}70%{transform:translate(3%,3%)}80%{transform:translate(-2%,1%)}90%{transform:translate(1%,-3%)}
+}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:rgba(0,0,0,0.3)}
+::-webkit-scrollbar-thumb{background:rgba(90,184,108,0.4);border-radius:2px}
+
+.container { position:relative; z-index:10; max-width:960px; margin:0 auto; padding:0 28px 140px; }
+
+/* ══ 顶部列与音效 ══ */
+.top-bar{position:fixed;top:0;left:0;right:0;z-index:990;height:52px;background:rgba(2,5,3,0.88);border-bottom:1px solid rgba(90,184,108,0.25);backdrop-filter:blur(24px);display:flex;align-items:center;justify-content:space-between;padding:0 32px}
+.top-logo{font-family:'Ma Shan Zheng',cursive;font-size:1.1rem;color:var(--pb);letter-spacing:0.2em}
+.top-right{font-family:'Noto Sans SC',sans-serif;font-size:0.6rem;letter-spacing:0.28em;color:rgba(122,222,148,0.5)}
+.audio-btn{position:fixed;bottom:30px;right:30px;width:50px;height:50px;border-radius:50%;background:rgba(2,5,3,0.9);border:1px solid rgba(90,184,108,0.5);color:var(--pb);font-size:1.2rem;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:990;box-shadow:0 0 20px rgba(90,184,108,0.2);transition:all .3s}
+.audio-btn:hover{transform:scale(1.08);box-shadow:0 0 32px rgba(90,184,108,0.4);border-color:var(--pb)}
+.audio-hint{position:fixed;bottom:24px;right:92px;background:rgba(2,5,3,0.92);border:1px solid rgba(90,184,108,0.35);padding:10px 36px 10px 16px;border-radius:8px;font-family:'Noto Sans SC',sans-serif;color:var(--pb);z-index:990;backdrop-filter:blur(24px);display:flex;align-items:center;gap:10px;animation:ahint 3s ease-in-out infinite}
+.audio-hint::after{content:'';position:absolute;right:-6px;top:50%;transform:translateY(-50%);border:6px solid transparent;border-left-color:rgba(90,184,108,0.35)}
+@keyframes ahint{0%,100%{opacity:0.6}50%{opacity:1}}
+.audio-hint-close{position:absolute;top:6px;right:8px;width:18px;height:18px;border-radius:50%;background:rgba(90,184,108,0.15);border:none;color:rgba(230,250,235,0.6);font-size:0.65rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.audio-hint-icon{font-size:0.95rem;animation:abounce 1.4s ease-in-out infinite;display:inline-block}
+@keyframes abounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.audio-hint-main{font-size:0.7rem;font-weight:500;letter-spacing:0.1em;display:block;color:#E6F5EA}
+.audio-hint-sub{font-size:0.58rem;opacity:0.6;display:block;margin-top:2px;letter-spacing:0.05em}
+
+#global-tooltip{
+  position:fixed;background:rgba(2,5,3,0.96);backdrop-filter:blur(24px);
+  border:1px solid rgba(90,184,108,0.5);
+  box-shadow:0 16px 40px rgba(0,0,0,0.8),0 0 30px rgba(90,184,108,0.15),inset 0 0 20px rgba(90,184,108,0.06);
+  padding:16px 20px;border-radius:8px;font-family:'Noto Sans SC',sans-serif;font-size:0.85rem;color:#E6F5EA;
+  max-width:290px;line-height:1.8;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity 0.22s ease,transform 0.22s ease,visibility 0.22s;z-index:10000;left:0;top:0;
+}
+#global-tooltip.active{opacity:1;visibility:visible;transform:translateY(0)}
+
+/* ══ HERO ══ */
+.hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; position:relative; padding:90px 0 40px; }
+.hero-tag{font-family:'Noto Sans SC',sans-serif;font-size:0.6rem;letter-spacing:0.55em;color:rgba(230,250,235,0.6);margin-bottom:28px;display:flex;align-items:center;gap:16px}
+.hero-tag::before,.hero-tag::after{content:'';width:44px;height:1px;background:linear-gradient(90deg,transparent,rgba(90,184,108,0.6))}
+.hero-tag::after{transform:scaleX(-1)}
+
+.hero-emblem {
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:clamp(8rem,20vw,14rem);
+  color:rgba(122,222,148,0.95);
+  line-height:1;
+  margin-bottom:24px;
+  text-shadow:0 0 28px rgba(90,184,108,0.5),0 0 60px rgba(90,184,108,0.25),0 0 120px rgba(40,160,60,0.15);
+  animation:emblem-breathe 4.5s ease-in-out infinite;
+  position:relative;z-index:3;
+}
+@keyframes emblem-breathe {
+  0%,100%{opacity:0.88;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.025);text-shadow:0 0 40px rgba(90,184,108,0.7),0 0 80px rgba(90,184,108,0.35),0 0 140px rgba(40,160,60,0.2)}
+}
+
+.hero-name-row{font-family:'Ma Shan Zheng',cursive;font-size:clamp(1.1rem,2.3vw,1.6rem);color:rgba(230,250,235,0.95);letter-spacing:0.28em;margin-bottom:8px}
+.hero-sub{font-family:'Noto Sans SC',sans-serif;font-size:0.7rem;letter-spacing:0.45em;color:var(--pb);opacity:0.9;margin-bottom:36px}
+
+.birth-bar{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;background:rgba(5,10,6,0.88);border:1px solid rgba(90,184,108,0.22);border-radius:44px;padding:12px 32px;margin-bottom:44px;backdrop-filter:blur(20px);box-shadow:0 12px 40px rgba(0,0,0,0.5),inset 0 0 24px rgba(90,184,108,0.06);font-family:'Noto Sans SC',sans-serif;font-size:0.75rem;letter-spacing:0.1em;color:#E6F5EA}
+.birth-bar .dot{color:var(--pb);font-size:0.4rem;opacity:0.6}
+.birth-bar .hl{color:var(--pb);font-weight:500}
+
+/* 四柱与干支颜色 */
+.c-wood  { color:var(--wood) !important; text-shadow: 0 0 8px rgba(122,222,148,0.3); }
+.c-fire  { color:var(--fire) !important; text-shadow: 0 0 8px rgba(232,108,79,0.3); }
+.c-earth { color:var(--earth) !important; text-shadow: 0 0 8px rgba(196,176,148,0.3); }
+.c-metal { color:var(--metal) !important; text-shadow: 0 0 8px rgba(208,214,223,0.3); }
+.c-water { color:var(--water) !important; text-shadow: 0 0 8px rgba(96,168,240,0.3); }
+
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:36px;width:100%;max-width:640px}
+.pillar{display:flex;flex-direction:column;align-items:center;background:rgba(5,10,6,0.88);border:1px solid rgba(90,184,108,0.15);padding:20px 12px;border-radius:6px;backdrop-filter:blur(20px);transition:all .4s;position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.35)}
+.pillar::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,var(--pb),transparent);opacity:0;transition:opacity .4s}
+.pillar:hover{border-color:rgba(122,222,148,0.45);transform:translateY(-5px);background:rgba(90,184,108,0.1);box-shadow:0 16px 40px rgba(0,0,0,0.5)}
+.pillar:hover::before{opacity:1}
+.pillar.day-master{border-color:rgba(122,222,148,0.6);background:rgba(90,184,108,0.12);box-shadow:inset 0 0 32px rgba(90,184,108,0.18),0 0 0 1px rgba(90,184,108,0.25);animation:dmPulse 3.5s ease-in-out infinite}
+@keyframes dmPulse{0%,100%{box-shadow:inset 0 0 32px rgba(90,184,108,0.18),0 0 0 1px rgba(90,184,108,0.25),0 0 0 0 rgba(90,184,108,0)}50%{box-shadow:inset 0 0 48px rgba(90,184,108,0.3),0 0 0 1px rgba(90,184,108,0.4),0 0 28px 6px rgba(90,184,108,0.15)}}
+
+.p-lbl{font-size:0.58rem;letter-spacing:0.25em;color:rgba(230,250,235,0.5);margin-bottom:8px;font-family:'Noto Sans SC',sans-serif}
+.p-tg-god{font-size:0.6rem;color:var(--pb);margin-bottom:6px;font-family:'Noto Sans SC',sans-serif;letter-spacing:0.08em;white-space:nowrap}
+.p-tg,.p-dz{font-family:'Ma Shan Zheng',cursive;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1}
+.p-tg {margin-bottom:6px}
+.p-dz-god{font-size:0.6rem;color:var(--pb);margin-top:8px;font-family:'Noto Sans SC',sans-serif;letter-spacing:0.08em;white-space:nowrap}
+.p-cs{font-size:0.55rem;color:rgba(230,250,235,0.7);margin-top:6px;font-family:'Noto Sans SC',sans-serif;letter-spacing:0.1em;background:rgba(90,184,108,0.15);padding:2px 6px;border-radius:3px;white-space:nowrap}
+.p-hidden{font-size:0.52rem;color:rgba(230,250,235,0.6);margin-top:8px;font-family:'Noto Sans SC',sans-serif;letter-spacing:0.05em;border-top:1px solid rgba(90,184,108,0.2);padding-top:6px;width:100%;text-align:center;line-height:1.4}
+.p-nayin{font-size:0.5rem;color:rgba(180,240,200,0.85);margin-top:8px;font-family:'Noto Sans SC',sans-serif;letter-spacing:0.08em;background:rgba(90,184,108,0.12);padding:3px 8px;border-radius:4px;white-space:nowrap}
+
+/* ══ SECTIONS ══ */
+.section{padding:82px 0;border-top:1px solid rgba(90,184,108,0.08)}
+.sec-hd{display:flex;align-items:flex-start;gap:22px;margin-bottom:48px}
+.sec-num{font-family:'Ma Shan Zheng',cursive;font-size:3rem;color:var(--pb);opacity:0.4;line-height:1;flex-shrink:0;padding-top:4px}
+.sec-ti-wrap{flex:1}
+.sec-ti{font-size:1.38rem;font-weight:600;color:var(--pb);letter-spacing:0.09em;line-height:1.4}
+.sec-en{font-size:0.6rem;letter-spacing:0.36em;color:var(--pb);opacity:0.6;font-family:'Noto Sans SC',sans-serif;margin-top:5px;text-transform:uppercase}
+.sec-intro{font-size:0.92rem;line-height:2.25;color:rgba(230,250,235,0.75);margin-top:12px;font-weight:300;letter-spacing:0.02em}
+
+.card{background:rgba(5,10,6,0.88);border:1px solid rgba(90,184,108,0.12);border-radius:6px;padding:36px 40px;margin-bottom:18px;position:relative;overflow:hidden;backdrop-filter:blur(24px);transition:border-color .4s,box-shadow .4s}
+.card:hover{border-color:rgba(122,222,148,0.35);box-shadow:0 8px 32px rgba(0,0,0,0.4)}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,transparent,var(--pb) 28%,var(--p) 72%,transparent)}
+.card-ti{font-size:1.04rem;color:var(--pb);font-weight:600;margin-bottom:20px;letter-spacing:0.05em;display:flex;align-items:center;gap:9px;line-height:1.5;font-family:'Noto Sans SC',sans-serif;}
+.card-ti::before{content:'◆';font-size:0.38rem;color:var(--pb);flex-shrink:0}
+.card p{font-size:0.94rem;line-height:2.3;color:rgba(230,250,235,0.88);font-weight:300;margin-bottom:14px;text-align:justify;letter-spacing:0.02em}
+.card p:last-child{margin-bottom:0}
+
+.quote{border-left:2px solid var(--pb);padding:14px 20px;margin:14px 0 20px;background:rgba(90,184,108,0.06);font-style:italic;color:rgba(230,250,235,0.85);font-size:0.88rem;line-height:2.05;letter-spacing:0.05em}
+
+/* 五行模块 */
+.wx-sec-title{font-size:0.95rem;color:var(--pb);font-weight:600;margin-bottom:16px;letter-spacing:0.05em;display:flex;align-items:center;gap:8px;font-family:'Noto Sans SC',sans-serif;}
+.wx-sec-title::before{content:'◆';font-size:0.6rem;color:var(--pb)}
+.wx-power-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:36px}
+.wx-power-card{background:rgba(5,10,6,0.5);border:1px solid rgba(90,184,108,0.12);border-radius:8px;padding:24px 10px;text-align:center;transition:all .3s;backdrop-filter:blur(16px)}
+.wx-power-card:hover{border-color:rgba(122,222,148,0.35);background:rgba(5,10,6,0.8);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.3)}
+.wx-p-char{font-family:'Ma Shan Zheng',cursive;font-size:2rem;margin-bottom:6px;line-height:1}
+.wx-p-god{font-family:'Noto Sans SC',sans-serif;font-size:0.65rem;color:rgba(230,250,235,0.5);margin-bottom:20px;letter-spacing:0.05em}
+.wx-p-bar{width:65%;height:3px;background:rgba(255,255,255,0.06);margin:0 auto 14px;border-radius:2px;position:relative}
+.wx-p-fill{position:absolute;left:0;top:0;height:100%;border-radius:2px;box-shadow:0 0 10px currentColor}
+.wx-p-desc{font-family:'Noto Sans SC',sans-serif;font-size:0.75rem;color:rgba(230,250,235,0.85);font-weight:500;letter-spacing:0.1em}
+.wx-matrix-container{display:flex;gap:24px;align-items:center;background:rgba(5,10,6,0.65);border:1px solid rgba(90,184,108,0.15);border-radius:8px;padding:32px;margin:0 0 24px;backdrop-filter:blur(24px);flex-wrap:wrap}
+.wx-canvas-wrap{flex:1;min-width:300px;margin:0;border:none;padding:0;background:transparent;position:relative;display:flex;flex-direction:column;align-items:center}
+.wx-flow-desc{flex:1;min-width:300px;font-size:0.88rem;line-height:2.1;color:rgba(230,250,235,0.85);font-weight:300;border-left:1px solid rgba(90,184,108,0.2);padding-left:24px}
+.wx-note{font-family:'Noto Sans SC',sans-serif;font-size:0.66rem;color:rgba(230,250,235,0.38);text-align:center;margin-top:10px;letter-spacing:0.12em}
+
+/* ══ 10行十神图表 ══ */
+.tg-chart-box{background:rgba(5,10,6,0.65);border:1px solid rgba(90,184,108,0.15);border-radius:8px;padding:32px 36px;margin:24px 0;backdrop-filter:blur(16px)}
+.tg-row{display:flex;align-items:center;margin-bottom:12px;gap:16px}
+.tg-row:last-child{margin-bottom:0}
+.tg-label-wrap{width:105px;flex-shrink:0;text-align:right}
+.tg-label{display:block;font-size:0.8rem;color:var(--pb);font-weight:500;margin-bottom:4px;white-space:nowrap;font-family:'Noto Sans SC',sans-serif;line-height:1.25}
+.tg-label.empty{color:rgba(230,250,235,0.4)}
+.tg-sub{display:block;font-size:0.55rem;font-family:'Noto Sans SC',sans-serif;color:rgba(230,250,235,0.5);letter-spacing:0.05em;white-space:normal;line-height:1.35}
+.tg-track{flex-grow:1;height:8px;background:rgba(0,0,0,0.4);border-radius:4px;position:relative;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,0.5)}
+.tg-fill{height:100%;border-radius:4px;position:relative;transition:width 1.2s cubic-bezier(0.2,0.8,0.2,1)}
+.tg-fill::after{content:'';position:absolute;top:0;right:0;bottom:0;width:20px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4));border-radius:0 4px 4px 0}
+.tg-fill.fire{background:linear-gradient(90deg,rgba(232,108,79,0.4),var(--fire));box-shadow:0 0 15px rgba(232,108,79,0.5)}
+.tg-fill.water{background:linear-gradient(90deg,rgba(96,168,240,0.4),var(--water));box-shadow:0 0 15px rgba(96,168,240,0.5)}
+.tg-fill.metal{background:linear-gradient(90deg,rgba(208,214,223,0.3),var(--metal));box-shadow:0 0 15px rgba(208,214,223,0.4)}
+.tg-fill.wood{background:linear-gradient(90deg,rgba(122,222,148,0.4),var(--wood));box-shadow:0 0 15px rgba(122,222,148,0.5)}
+.tg-fill.earth{background:linear-gradient(90deg,rgba(196,176,148,0.4),var(--earth));box-shadow:0 0 15px rgba(196,176,148,0.5)}
+.tg-fill.empty{background:transparent;box-shadow:none}
+.tg-pct{width:40px;flex-shrink:0;font-family:'Noto Sans SC',sans-serif;font-size:0.8rem;color:#E6F5EA;font-weight:600;text-align:left}
+.tg-pct.empty{color:rgba(230,250,235,0.3)}
+
+/* ══ 盒子与其他 ══ */
+.oppo-box{background:linear-gradient(135deg,rgba(90,184,108,0.09),rgba(90,184,108,0.02));border:1px solid rgba(90,184,108,0.35);border-radius:6px;padding:32px 36px;margin:20px 0;backdrop-filter:blur(20px)}
+.oppo-box h3{color:var(--pb);font-size:1.04rem;margin-bottom:20px;letter-spacing:0.09em;display:flex;align-items:center;gap:9px;font-family:'Noto Sans SC',sans-serif;}
+.warn-box{background:linear-gradient(135deg,rgba(232,108,79,0.08),rgba(232,108,79,0.02));border:1px solid rgba(232,108,79,0.3);border-radius:6px;padding:32px 36px;margin:20px 0;backdrop-filter:blur(20px)}
+.warn-box h3{color:var(--fire);font-size:1.04rem;margin-bottom:20px;letter-spacing:0.09em;display:flex;align-items:center;gap:9px;font-family:'Noto Sans SC',sans-serif;}
+.taisui-box{background:linear-gradient(135deg,rgba(90,184,108,0.06),rgba(0,0,0,0.5));border:1px solid rgba(90,184,108,0.3);border-radius:6px;padding:32px 36px;margin:20px 0;backdrop-filter:blur(20px)}
+.taisui-box h3{color:var(--pb);font-size:1.04rem;margin-bottom:20px;letter-spacing:0.09em;display:flex;align-items:center;gap:9px;font-family:'Noto Sans SC',sans-serif;}
+
+.strat-list{list-style:none}
+.strat-list li{font-size:0.92rem;line-height:2.15;color:rgba(230,250,235,0.88);font-weight:300;padding-left:20px;position:relative;margin-bottom:12px;letter-spacing:0.02em}
+.strat-list li:last-child{margin-bottom:0}
+.strat-list li::before{content:'▸';position:absolute;left:0;top:0;font-size:0.95rem;color:var(--pb)}
+
+/* ══ 婚姻与财富框 ══ */
+.romance-diagram{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}
+.romance-box{background:rgba(5,10,6,0.88);border:1px solid rgba(90,184,108,0.15);border-radius:6px;padding:26px;backdrop-filter:blur(24px);transition:border-color .4s}
+.romance-box:hover{border-color:rgba(90,184,108,0.4)}
+.romance-box-ti{font-size:0.92rem;color:var(--pb);font-weight:600;margin-bottom:16px;letter-spacing:0.06em;display:flex;align-items:center;gap:7px;font-family:'Noto Sans SC',sans-serif;}
+.romance-box-ti::before{content:'❧';color:var(--pb);font-size:0.75rem;opacity:0.85;flex-shrink:0}
+.romance-box p{font-size:0.86rem;line-height:2.05;color:rgba(230,250,235,0.88);font-weight:300}
+
+.wealth-tier{display:flex;align-items:stretch;margin:24px 0;border:1px solid rgba(90,184,108,0.2);border-radius:6px;overflow:hidden;background:rgba(5,10,6,0.65);backdrop-filter:blur(24px)}
+.wealth-tier-bar{width:6px;background:linear-gradient(180deg,var(--water) 0%,var(--wood) 50%,var(--fire) 100%);flex-shrink:0}
+.wealth-tier-body{padding:30px 36px;flex:1}
+.wealth-tier-body p{font-size:0.94rem;line-height:2.25;color:rgba(230,250,235,0.88);font-weight:300;margin-bottom:12px}
+
+.chart-wrap{background:rgba(5,10,6,0.88);border:1px solid rgba(90,184,108,0.15);border-radius:6px;padding:28px 20px;margin:24px 0;position:relative;backdrop-filter:blur(24px)}
+.chart-title{font-family:'Noto Sans SC',sans-serif;font-size:0.72rem;color:var(--pb);letter-spacing:0.2em;margin-bottom:16px;text-align:center}
+.chart-inner{position:relative;width:100%;height:320px}
+.chart-inner canvas{width:100%!important;height:100%!important;display:block}
+
+/* ══ 称骨诀 CSS ══ */
+.bone-wrap { display:flex; align-items:center; gap:40px; padding:36px; background:rgba(5,10,6,0.88); border:1px solid rgba(90,184,108,0.15); border-radius:6px; margin:28px 0; backdrop-filter:blur(16px); }
+.bone-num-wrap { text-align:center; flex-shrink:0; }
+.bone-num { font-family:'Ma Shan Zheng',cursive; font-size:4.5rem; color:var(--pb); line-height:1; text-shadow:0 0 30px rgba(122,222,148,0.3); }
+.bone-unit { font-size:1.2rem; color:var(--pb); font-family:'Noto Serif SC',serif; margin:0 4px; }
+.bone-body p { font-size:0.94rem; line-height:2.35; color:rgba(230,250,235,0.88); font-weight:300; }
+
+/* 称骨计算明细 */
+.bone-breakdown{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0;justify-content:center}
+.bone-item{background:rgba(90,184,108,0.1);border:1px solid rgba(90,184,108,0.25);border-radius:4px;padding:8px 14px;text-align:center;font-family:'Noto Sans SC',sans-serif;}
+.bone-item-lbl{font-size:0.6rem;color:rgba(230,250,235,0.5);display:block;margin-bottom:4px;letter-spacing:0.1em}
+.bone-item-val{font-size:0.88rem;color:var(--pb);font-weight:600}
+
+/* ══ 视频框 ══ */
+.video-box{position:relative;width:100%;border-radius:6px;overflow:hidden;border:1px solid rgba(90,184,108,0.2);background:rgba(2,5,3,0.6);box-shadow:0 8px 24px rgba(0,0,0,0.5);margin-top:24px}
+.video-box video{display:block;width:100%;height:auto;max-height:480px;object-fit:cover;outline:none}
+.video-fallback{padding:40px;text-align:center;color:rgba(230,250,235,0.5);font-family:'Noto Sans SC',sans-serif;font-size:0.85rem;line-height:2}
+.video-fallback-icon{font-size:2.5rem;margin-bottom:12px;opacity:0.4;display:block}
+.video-analysis-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0}
+.video-analysis-item{border:1px solid rgba(90,184,108,0.16);border-radius:6px;background:rgba(2,5,3,0.42);padding:16px;min-height:150px}
+.video-analysis-item .va-ti{font-family:'Noto Sans SC',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.08em;margin-bottom:10px}
+.video-analysis-item p{font-size:.76rem;line-height:1.8;margin:0;color:rgba(230,250,235,.84);font-weight:300}
+
+/* ══ 神煞与地势网格 ══ */
+.dishi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0}
+.ss-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0}
+.ss-col{border:1px solid rgba(90,184,108,0.15);border-radius:6px;padding:26px;background:rgba(5,10,6,0.88);transition:all .35s;backdrop-filter:blur(24px)}
+.ss-col:hover{border-color:rgba(90,184,108,0.45);box-shadow:0 8px 24px rgba(0,0,0,0.4)}
+.ss-col-title{font-size:0.95rem;color:var(--pb);font-weight:600;margin-bottom:16px;letter-spacing:0.05em;display:flex;align-items:center;gap:7px;font-family:'Noto Sans SC',sans-serif; border-bottom:1px solid rgba(90,184,108,0.2); padding-bottom:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+
+/* 神煞单项提取结构 */
+.ss-item{border:1px solid rgba(90,184,108,0.15);border-radius:6px;padding:20px;background:rgba(5,10,6,0.88);transition:all .35s;backdrop-filter:blur(24px)}
+.ss-item:hover{border-color:rgba(90,184,108,0.45);box-shadow:0 8px 24px rgba(0,0,0,0.4)}
+.ss-name{font-size:0.95rem;color:var(--pb);font-weight:600;margin-bottom:6px;letter-spacing:0.05em;display:flex;align-items:center;gap:5px;font-family:'Noto Sans SC',sans-serif;}
+.ss-name::before{content:'◈';font-size:0.48rem;color:var(--pb);flex-shrink:0}
+.ss-rule{font-size:0.68rem;color:rgba(230,250,235,0.5);font-family:'Noto Sans SC',sans-serif;margin-bottom:10px;letter-spacing:0.05em;border-bottom:1px dashed rgba(90,184,108,0.2);padding-bottom:8px}
+.ss-desc{font-size:0.82rem;color:rgba(230,250,235,0.88);line-height:1.9;font-weight:300}
+
+/* 时间线结构 */
+.rt-timeline{margin:28px 0}
+.rt-title{font-size:0.95rem;color:var(--pb);font-weight:600;margin-bottom:18px;letter-spacing:0.06em;display:flex;align-items:center;gap:9px;font-family:'Noto Sans SC',sans-serif;}
+.rt-title::before{content:'⏳';color:var(--pb);font-size:0.75rem;flex-shrink:0}
+.rt-items{display:flex;flex-direction:column;gap:0}
+.rt-item{display:flex;gap:0;position:relative}
+.rt-line{display:flex;flex-direction:column;align-items:center;width:28px;flex-shrink:0}
+.rt-dot{width:12px;height:12px;border-radius:50%;border:2px solid;flex-shrink:0;margin-top:3px;position:relative;z-index:1}
+.rt-dot.high{border-color:var(--fire);background:rgba(232,108,79,0.3);box-shadow:0 0 10px rgba(232,108,79,0.4)}
+.rt-dot.mid{border-color:var(--wood);background:rgba(122,222,148,0.3);box-shadow:0 0 10px rgba(122,222,148,0.4)}
+.rt-dot.low{border-color:rgba(196,176,148,0.5);background:rgba(196,176,148,0.15)}
+.rt-connector{flex:1;width:2px;background:linear-gradient(180deg,rgba(122,222,148,0.4),rgba(196,176,148,0.1));margin:2px 0}
+.rt-item:last-child .rt-connector{display:none}
+.rt-content{flex:1;padding:0 0 24px 16px}
+.rt-year{font-size:0.78rem;color:var(--pb);font-family:'Noto Sans SC',sans-serif;letter-spacing:0.15em;margin-bottom:4px;font-weight:500;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rt-gz{font-family:'Ma Shan Zheng',cursive;font-size:1rem;color:var(--wood);margin-bottom:6px}
+.rt-desc{font-size:0.84rem;color:rgba(230,250,235,0.82);line-height:1.95;font-family:'Noto Sans SC',sans-serif;font-weight:300}
+.rt-tag{display:inline-block;font-size:0.55rem;letter-spacing:0.15em;padding:2px 8px;border-radius:3px;margin-top:2px;font-family:'Noto Sans SC',sans-serif;vertical-align:middle;white-space:nowrap}
+.rt-tag.hot{background:rgba(232,108,79,0.18);color:#F0E1E1;border:1px solid rgba(232,108,79,0.4)}
+.rt-tag.warm{background:rgba(122,222,148,0.15);color:#E1F0E1;border:1px solid rgba(122,222,148,0.4)}
+
+/* 地图模块重构为三列 */
+.geo-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin:24px 0; }
+.geo-col { background:rgba(5,10,6,0.85); border:1px solid rgba(90,184,108,0.15); border-radius:6px; padding:28px 24px; backdrop-filter:blur(20px); transition:all .35s; }
+.geo-col:hover { border-color:rgba(90,184,108,0.4); transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,0.4); }
+.geo-col-ti { font-size:0.95rem; color:var(--pb); font-weight:600; margin-bottom:16px; letter-spacing:0.06em; font-family:'Noto Sans SC',sans-serif; display:flex; align-items:center; gap:8px; border-bottom:1px dashed rgba(90,184,108,0.2); padding-bottom:12px; }
+.geo-col-ti::before { content:'📍'; font-size:0.8rem; }
+.geo-desc { font-size:0.84rem; line-height:2.1; color:rgba(230,250,235,0.85); font-weight:300; }
+.geo-tag { display:inline-block; font-size:0.7rem; font-family:'Noto Sans SC',sans-serif; padding:4px 10px; border-radius:12px; margin-bottom:12px; margin-right:6px; letter-spacing:0.05em; }
+.geo-thumb{height:118px;border-radius:6px;margin-bottom:18px;border:1px solid rgba(90,184,108,0.16);overflow:hidden;position:relative;background:#041006}
+.geo-thumb::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(122,222,148,0.28),transparent 42%),radial-gradient(circle at 78% 22%,rgba(232,108,79,0.18),transparent 35%);opacity:.85}
+.geo-thumb::after{content:attr(data-label);position:absolute;left:16px;bottom:12px;font-family:'Noto Sans SC',sans-serif;font-size:.72rem;letter-spacing:.16em;color:#E6F5EA;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.geo-thumb.cn{background:linear-gradient(135deg,#08220f,#12351d 48%,#2a1b0f)}
+.geo-thumb.asia{background:linear-gradient(135deg,#061b19,#0b2d32 52%,#2d2a12)}
+.geo-thumb.west{background:linear-gradient(135deg,#071727,#12344b 52%,#0d2717)}
+.geo-map{height:220px;border:1px solid rgba(90,184,108,0.18);border-radius:8px;background:rgba(5,10,6,0.72);margin:0 0 24px;position:relative;overflow:hidden}
+.geo-map svg{width:100%;height:100%;display:block}
+.geo-map .route{fill:none;stroke:rgba(122,222,148,0.66);stroke-width:2;stroke-dasharray:6 7;filter:drop-shadow(0 0 6px rgba(122,222,148,.35))}
+.geo-map .zone{fill:rgba(90,184,108,.1);stroke:rgba(122,222,148,.38);stroke-width:1.2}
+.geo-map .zone.hot{fill:rgba(232,108,79,.12);stroke:rgba(232,108,79,.42)}
+.geo-map .zone.water{fill:rgba(96,168,240,.12);stroke:rgba(96,168,240,.42)}
+.geo-map .pin{fill:var(--pb);filter:drop-shadow(0 0 8px rgba(122,222,148,.55))}
+.geo-map .pin.hot{fill:var(--fire)}
+.geo-map .map-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;letter-spacing:.08em;fill:rgba(230,250,235,.78)}
+.geo-map .map-title{font-family:'Noto Serif SC',serif;font-size:18px;font-weight:600;fill:var(--pb);letter-spacing:.12em}
+.kin-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}
+.kin-grid .card{margin-bottom:0}
+
+.yun-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin-top:24px}
+.yun-card{background:rgba(5,10,6,0.88);border:1px solid rgba(90,184,108,0.15);border-radius:6px;padding:22px 16px;position:relative;transition:all .35s;backdrop-filter:blur(24px);display:flex;flex-direction:column}
+.yun-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.5)}
+.yun-card.current::after{content:'▶ 当前大运';position:absolute;top:8px;right:9px;font-size:0.56rem;color:inherit;font-family:'Noto Sans SC',sans-serif;letter-spacing:0.08em}
+.annual-card.annual-current::after{content:'▶ 当前流年';position:absolute;top:8px;right:9px;font-size:0.56rem;color:inherit;font-family:'Noto Sans SC',sans-serif;letter-spacing:0.08em}
+.annual-card.annual-peak::after{content:'▶ 迁移峰值';position:absolute;top:8px;right:9px;font-size:0.56rem;color:inherit;font-family:'Noto Sans SC',sans-serif;letter-spacing:0.08em}
+.yun-age{font-size:0.6rem;color:var(--pb);opacity:0.8;margin-bottom:8px;font-family:'Noto Sans SC',sans-serif;letter-spacing:0.12em}
+.yun-stem{font-family:'Ma Shan Zheng',cursive;font-size:2.1rem;line-height:1;margin-bottom:12px;display:flex;gap:4px}
+.yun-desc{font-size:0.76rem;color:rgba(230,250,235,0.88);line-height:1.85;flex-grow:1;font-weight:300}
+.annual-card{overflow:hidden}
+.annual-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;opacity:.9}
+.annual-card .yun-age{font-size:.72rem;font-weight:700;opacity:1}
+.gz-year{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.gz-year .year-num{color:rgba(230,250,235,.58);font-size:.62rem;font-weight:500;letter-spacing:.08em}
+.gz-year .stem,.gz-year .branch{font-size:.9rem;font-weight:800;letter-spacing:.04em}
+.annual-card.element-wood{border-color:rgba(122,222,148,.36);background:linear-gradient(135deg,rgba(122,222,148,.10),rgba(5,10,6,.9) 42%)}
+.annual-card.element-wood::before{background:var(--wood)}
+.annual-card.element-wood .yun-age{color:var(--wood)}
+.annual-card.element-fire{border-color:rgba(232,108,79,.38);background:linear-gradient(135deg,rgba(232,108,79,.11),rgba(5,10,6,.9) 42%)}
+.annual-card.element-fire::before{background:var(--fire)}
+.annual-card.element-fire .yun-age{color:var(--fire)}
+.annual-card.element-earth{border-color:rgba(196,176,148,.38);background:linear-gradient(135deg,rgba(196,176,148,.12),rgba(5,10,6,.9) 42%)}
+.annual-card.element-earth::before{background:var(--earth)}
+.annual-card.element-earth .yun-age{color:var(--earth)}
+.annual-card.element-metal{border-color:rgba(208,214,223,.38);background:linear-gradient(135deg,rgba(208,214,223,.11),rgba(5,10,6,.9) 42%)}
+.annual-card.element-metal::before{background:var(--metal)}
+.annual-card.element-metal .yun-age{color:var(--metal)}
+.annual-card.element-water{border-color:rgba(96,168,240,.38);background:linear-gradient(135deg,rgba(96,168,240,.11),rgba(5,10,6,.9) 42%)}
+.annual-card.element-water::before{background:var(--water)}
+.annual-card.element-water .yun-age{color:var(--water)}
+
+.day-pillar-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.35fr);gap:22px;align-items:stretch;margin:24px 0}
+.day-pillar-main,.day-pillar-side{background:rgba(5,10,6,.88);border:1px solid rgba(90,184,108,.16);border-radius:6px;padding:28px;backdrop-filter:blur(24px)}
+.day-pillar-main .quote{margin-bottom:18px}
+.day-pillar-points{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.day-point{border:1px solid rgba(90,184,108,.18);border-radius:6px;padding:18px;background:rgba(2,5,3,.48);min-height:145px}
+.day-point .card-ti{font-size:.88rem;margin-bottom:10px}
+.day-point p{font-size:.82rem;line-height:1.95;margin:0}
+.day-pillar-side>p{font-size:.9rem;line-height:2.1;margin-bottom:14px}
+
+/* ══ 大运信息栏 ══ */
+.dayun-info-bar{display:flex;align-items:center;flex-wrap:wrap;gap:20px;background:rgba(5,10,6,0.88);border:1px solid rgba(90,184,108,0.2);border-radius:6px;padding:18px 28px;margin-bottom:24px;backdrop-filter:blur(20px)}
+.di-item{display:flex;flex-direction:column;gap:4px}
+.di-label{font-family:'Noto Sans SC',sans-serif;font-size:0.62rem;letter-spacing:0.2em;color:rgba(230,250,235,0.45)}
+.di-val{font-family:'Noto Sans SC',sans-serif;font-size:0.92rem;color:var(--pb);font-weight:500;letter-spacing:0.08em}
+.di-sep{color:var(--pb);opacity:0.35;font-size:0.5rem}
+
+/* ══ 贵人速查 ══ */
+.guiren-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.guiren-card{background:rgba(5,10,6,0.88);border:1px solid rgba(90,184,108,0.15);border-radius:6px;padding:20px;backdrop-filter:blur(24px);transition:border-color .35s}
+.guiren-card:hover {border-color:rgba(90,184,108,0.45)}
+.guiren-ti{font-size:0.88rem;color:var(--pb);font-weight:600;margin-bottom:10px;letter-spacing:0.06em;font-family:'Noto Sans SC',sans-serif;display:flex;align-items:center;gap:6px}
+.guiren-ti::before{content:'✦';font-size:0.52rem;color:var(--pb)}
+.guiren-body{font-size:0.8rem;color:rgba(230,250,235,0.85);line-height:1.9;font-weight:300}
+
+/* ══ 食神泄秀章节 ══ */
+.yixiu-box{background:linear-gradient(135deg,rgba(232,108,79,0.07),rgba(5,10,6,0.6));border:1px solid rgba(232,108,79,0.25);border-radius:6px;padding:32px 36px;margin:20px 0;backdrop-filter:blur(20px)}
+.yixiu-ti{font-size:1.04rem;color:var(--fire);font-weight:600;margin-bottom:18px;letter-spacing:0.08em;display:flex;align-items:center;gap:9px;font-family:'Noto Sans SC',sans-serif;}
+.yixiu-ti::before{content:'◆';font-size:0.38rem;color:var(--fire);flex-shrink:0}
+
+/* ══ 终章 ══ */
+.verdict{text-align:center;padding:120px 20px 80px;border-top:1px solid rgba(90,184,108,0.08)}
+.verdict-kw{font-family:'Ma Shan Zheng',cursive;font-size:clamp(4rem,11vw,7.5rem);color:transparent;background:linear-gradient(145deg, #5AB86C 0%, #7ADE94 45%, #E86C4F 100%);-webkit-background-clip:text;background-clip:text;line-height:1;margin-bottom:36px;animation:vshine 5.5s ease-in-out infinite}
+@keyframes vshine{0%,100%{filter:brightness(0.95)}50%{filter:brightness(1.3)}}
+.verdict-body{font-size:1.02rem;line-height:3;color:rgba(230,250,235,0.88);max-width:660px;margin:0 auto 48px;font-weight:300;letter-spacing:0.04em}
+.verdict-divider{display:flex;align-items:center;justify-content:center;margin:0 auto 36px;gap:0}
+.verdict-seal{
+  display:inline-block;
+  border:1px solid rgba(90,184,108,0.5);
+  padding:12px 32px;
+  font-family:'Noto Serif SC',serif;
+  font-size:0.95rem;
+  color:var(--pb);
+  letter-spacing:0.2em;
+  background:transparent;
+}
+.footer{text-align:center;padding:36px 0 56px;border-top:1px solid rgba(90,184,108,0.06)}
+.footer-logo{font-family:'Ma Shan Zheng',cursive;font-size:1.35rem;color:var(--pb);opacity:0.4;letter-spacing:0.28em;margin-bottom:9px}
+.footer-txt{font-family:'Noto Sans SC',sans-serif;font-size:0.58rem;color:rgba(230,250,235,0.3);letter-spacing:0.22em;line-height:2.2}
+
+/* 响应式 */
+@media(max-width:768px){
+  .container{padding:0 14px 100px}
+  .section{padding:52px 0}
+  .sec-hd{flex-direction:column;gap:10px;margin-bottom:28px}
+  .sec-num{font-size:2.2rem;padding-top:0}
+  .sec-ti{font-size:1.08rem}
+  .top-bar{padding:0 14px;height:48px}
+  .top-right{display:none}
+  .hero{padding:68px 0 28px}
+  .birth-bar{flex-direction:column;gap:7px;padding:14px 16px;border-radius:10px;width:100%;margin-bottom:28px;font-size:0.7rem}
+  .birth-bar .dot{display:none}
+  .pillars{display:flex;width:100%;gap:5px;margin-bottom:24px}
+  .pillar{flex:1;min-width:0;padding:12px 2px;border-radius:8px}
+  .p-lbl{font-size:0.5rem;letter-spacing:0.12em}
+  .p-tg,.p-dz{font-size:clamp(1.4rem,6vw,1.8rem)}
+  .p-cs{font-size:0.45rem;padding:2px 4px}
+  .p-hidden{font-size:0.45rem}
+  .p-nayin{font-size:0.42rem;padding:2px 4px}
+  .card,.oppo-box,.warn-box,.taisui-box{padding:20px 14px;margin:14px 0}
+  .card p{font-size:0.88rem;line-height:2.1}
+  .dishi-grid,.ss-grid,.romance-diagram,.kin-grid{grid-template-columns:1fr}
+  .day-pillar-layout{grid-template-columns:1fr}
+  .day-pillar-points{grid-template-columns:1fr}
+  .video-analysis-grid{grid-template-columns:1fr}
+  .geo-grid{grid-template-columns:1fr}
+  .guiren-grid{grid-template-columns:1fr}
+  .yun-grid{grid-template-columns:1fr}
+  .wealth-tier{flex-direction:column}
+  .wealth-tier-bar{width:100%;height:5px;background:linear-gradient(90deg,var(--water) 0%,var(--wood) 50%,var(--fire) 100%)}
+  .wealth-tier-body{padding:20px 14px}
+  .audio-hint{display:none}
+  .dayun-info-bar{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 16px}
+  .verdict{padding:72px 12px 56px}
+  .verdict-kw{font-size:2.9rem}
+  .verdict-body{font-size:0.9rem;line-height:2.1}
+  .tg-chart-box{padding:24px 14px}
+  .tg-label-wrap{width:80px;text-align:left}
+  .tg-label{font-size:0.7rem}
+  .tg-pct{width:32px;font-size:0.7rem}
+  .wx-power-grid{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+  .wx-power-card{padding:18px 8px}
+  .wx-p-char{font-size:1.6rem}
+  .bone-wrap{flex-direction:column;gap:16px;text-align:center;padding:24px 16px;}
+  .map-module{grid-template-columns:1fr; padding:20px 14px;}
+  .ss-item{padding: 20px 16px;}
+}
+@media(max-width:400px){.pillars{gap:4px}.pillar{padding:12px 2px}.p-tg,.p-dz{font-size:1.35rem}.p-nayin{display:none}}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div id="global-tooltip"></div>
+
+<div class="top-bar">
+  <div class="top-logo">ZenCode · VIP</div>
+  <div class="top-right">你的专属档案 · 八字深度解析 · 典藏融合版</div>
+</div>
+
+<div class="audio-hint" id="audio-hint">
+  <span class="audio-hint-icon">🎵</span>
+  <span>
+    <span class="audio-hint-main">点击解锁沉浸音效</span>
+    <span class="audio-hint-sub">林间鸟鸣与微风 · 纯代码合成</span>
+  </span>
+  <button class="audio-hint-close" id="audio-hint-close" title="关闭提示">✕</button>
+</div>
+<button class="audio-btn" id="audio-btn" aria-label="播放/暂停背景音效" title="点击播放沉浸音效">♪</button>
+
+<main class="container">
+
+<section class="hero">
+  <div class="hero-tag">ZenCode · 你的专属深度档案 · 典藏融合版</div>
+  <div class="hero-emblem">甲</div>
+  <div class="hero-name-row">丙戌年 · 辛丑月 · 甲寅日 · 辛未时</div>
+  <div class="hero-sub">寒土藏春 · 双官夹木 · 寅根待发</div>
+  <div class="birth-bar">
+    <span class="hl">女命（坤造）</span><span class="dot">✦</span>
+    <span>2007年1月20日 14:20</span><span class="dot">✦</span>
+    <span>甘肃兰州城关</span><span class="dot">✦</span>
+    <span>大运：2007辛丑 · 2011起庚子</span>
+  </div>
+  <div class="pillars">
+    <div class="pillar"><div class="p-lbl">年柱</div><div class="p-tg-god">食神</div><div class="p-tg c-fire">丙</div><div class="p-dz c-earth">戌</div><div class="p-dz-god">偏财</div><div class="p-cs">日主甲木 · 养</div><div class="p-hidden">戊 辛 丁</div><div class="p-nayin">屋上土</div></div>
+    <div class="pillar"><div class="p-lbl">月柱</div><div class="p-tg-god">正官</div><div class="p-tg c-metal">辛</div><div class="p-dz c-earth">丑</div><div class="p-dz-god">正财</div><div class="p-cs">日主甲木 · 冠带</div><div class="p-hidden">己 癸 辛</div><div class="p-nayin">壁上土</div></div>
+    <div class="pillar day-master"><div class="p-lbl" style="color:var(--pb)">日柱</div><div class="p-tg-god" style="color:var(--pb)">日主</div><div class="p-tg c-wood">甲</div><div class="p-dz c-wood">寅</div><div class="p-dz-god">比肩</div><div class="p-cs" style="color:var(--wood);border:1px solid rgba(122,222,148,0.4)">日主甲木 · 临官</div><div class="p-hidden">甲 丙 戊</div><div class="p-nayin">大溪水</div></div>
+    <div class="pillar"><div class="p-lbl">时柱</div><div class="p-tg-god">正官</div><div class="p-tg c-metal">辛</div><div class="p-dz c-earth">未</div><div class="p-dz-god">正财</div><div class="p-cs">日主甲木 · 墓</div><div class="p-hidden">己 丁 乙</div><div class="p-nayin">路旁土</div></div>
+  </div>
+</section>
+
+<section class="section"><div class="sec-hd"><div class="sec-num">壹</div><div class="sec-ti-wrap"><div class="sec-ti">源流格局与五行核心：寒土压根与木火开局</div><div class="sec-en">ORIGIN · PATTERN · FAVORABLE ELEMENTS ANALYSIS</div><div class="sec-intro">甲木生于丑月，寒湿土重，月时双辛正官透出，戌丑未三土围身，官财之气成势；妙在日坐寅禄，年干丙火透出，寅中亦藏丙火，说明此木并非枯木，而是寒土之下已有春根。此局成败不在再加压力，而在以火温局、以木舒展、以适度水印承接学业与远行。</div></div></div>
+  <div class="card"><div class="card-ti">特殊结构审查：双官夹木、三土围根与火印通关</div><div class="quote">《穷通宝鉴》论冬木，首重丙火解寒；《滴天髓》云：甲木参天，脱胎要火。此盘正是寒土藏春，得火则发，得印则清。</div><p><strong>一、扶抑之法：日坐寅禄，根气不绝。</strong>甲木虽被戌丑未三土与双辛官星围住，但日支寅为禄根，是你真正的底气。你不是无根漂泊之木，而是寒地有根、待阳而发；真正要紧的不是被继续压住，而是换到更适合的土壤、气候、制度与平台，使根气有处伸展。</p><p><strong>二、调候之法：丙火为第一药引。</strong>丑月寒湿，若无火，官财压力只会变成焦虑与迟滞。年干丙火与寅中丙火，是考试发挥、表达呈现、申请文书、面试临场的核心。</p><p><strong>三、通关之法：水印为桥，不可泛滥。</strong>癸水藏丑，印星不透，说明学业与海外路径需要后天平台、导师、语言、制度来引出。水能滋木，也会增寒，所以要以木火为体，水印为桥。</p><p style="margin-top:16px;border-top:1px dashed rgba(90,184,108,0.15);padding-top:16px;color:var(--pb)"><strong>全局定调：寒土藏春格。第一喜用神为【火】（温局、表达、考试、可见度），第二喜用为【木】（根气、成长、远方空间），辅以【水印】作学历与海外制度通道。忌【土金过重】导致压力、手续、现实牵绊与完美主义。</strong></p></div>
+  <div class="card"><div class="card-ti">命局能量视觉化演绎：寒土开阳，木火成路</div><p>专属视频 <strong>vedo.mp4</strong> 的镜头逻辑与此盘病药相合：同一片黄土沟壑为底，先见土厚、金白、木立而光弱，随后右侧日光逐渐升起，树冠与坡面绿意被照亮。它不是单纯风景视频，而是在视觉层面把“寒土藏春”的结构讲出来：原局三土围根、双辛立规，先有现实与规则之重；命局成败不在继续加土金，而在以火温局、以木舒展，使甲寅之根从寒土中真正生发。</p><div class="video-box"><video controls playsinline preload="metadata" poster="preview.jpg"><source src="vedo.mp4" type="video/mp4"><div class="video-fallback"><span class="video-fallback-icon">🎬</span><strong style="color:var(--pb)">视频文件加载中</strong><br>请确认 vedo.mp4 与本文件位于同一目录</div></video></div><div class="video-analysis-grid"><div class="video-analysis-item"><div class="va-ti" style="color:var(--earth)">土 · 原局基底</div><p>黄土断崖、沟壑与台塬占据主体，正应戌、丑、未三土成势。土在画面中不是消失，而是从压迫转为承载，象征现实、家宅、资金与身份路径仍为人生底盘。</p></div><div class="video-analysis-item"><div class="va-ti" style="color:var(--metal)">金 · 辛金规则</div><p>崖壁白色矿脉如细金入土，清冷、锋利而不粗暴，正合双辛正官之象。它代表审核、标准、证书、制度，也提示你凡重大申请必须重材料与规范。</p></div><div class="video-analysis-item"><div class="va-ti" style="color:var(--wood)">木 · 甲寅禄根</div><p>主树立于台地，树干直上，枝叶随光渐亮，是甲木坐寅的可视化。木不是浮草，而是有根之木；越有空间、日照与制度出口，越能显出自立与成长。</p></div><div class="video-analysis-item"><div class="va-ti" style="color:var(--fire)">火 · 第一用神</div><p>视频中最关键的变化是右侧太阳升起，暖光照到树冠与土坡。此即丙火调候：火来则寒土可温，冷金可化，表达、考试、文书、面试与作品才有可见度。</p></div><div class="video-analysis-item"><div class="va-ti" style="color:var(--water)">水 · 只作桥梁</div><p>画面没有河湖雨雾，处理是正确的。此盘水印可助学历、语言、导师与远方制度，但不宜成大水；若水象过重，反会加寒湿，使行动迟滞。</p></div></div><p style="margin-top:16px;border-top:1px dashed rgba(90,184,108,0.15);padding-top:16px;color:rgba(230,250,235,0.88)"><strong style="color:var(--pb)">视频结论：</strong>这支视频适合放在本报告前段作为“命局病药”的视觉证据。开头的冷土金说明早年规训与现实压力，后段的日光与绿意说明喜火木补足后，学业、表达、申请与移民倾向被打开。若用于最终交付，建议保留当前机位与时序；右下角若有星形生成痕迹，可在剪辑中以轻微裁切或暗角遮住，使画面更干净。</p></div>
+  <div class="wx-sec-title">五行力量分布</div><div class="wx-power-grid"><div class="wx-power-card"><div class="wx-p-char" style="color:var(--earth)">土</div><div class="wx-p-god">财星（戌丑未）</div><div class="wx-p-bar"><div class="wx-p-fill" style="width:32%;background:var(--earth);color:var(--earth)"></div></div><div class="wx-p-desc">最重 · 现实牵引</div></div><div class="wx-power-card"><div class="wx-p-char" style="color:var(--wood)">木</div><div class="wx-p-god">日主/比劫（甲寅乙）</div><div class="wx-p-bar"><div class="wx-p-fill" style="width:23%;background:var(--wood);color:var(--wood)"></div></div><div class="wx-p-desc">有根 · 需舒展</div></div><div class="wx-power-card"><div class="wx-p-char" style="color:var(--metal)">金</div><div class="wx-p-god">官星（双辛）</div><div class="wx-p-bar"><div class="wx-p-fill" style="width:21%;background:var(--metal);color:var(--metal);box-shadow:0 0 10px var(--metal)"></div></div><div class="wx-p-desc">强 · 规则压力</div></div><div class="wx-power-card"><div class="wx-p-char" style="color:var(--fire)">火</div><div class="wx-p-god">食伤（丙丁）</div><div class="wx-p-bar"><div class="wx-p-fill" style="width:16%;background:var(--fire);color:var(--fire);box-shadow:0 0 10px var(--fire)"></div></div><div class="wx-p-desc">第一用神</div></div><div class="wx-power-card"><div class="wx-p-char" style="color:var(--water)">水</div><div class="wx-p-god">印星（癸藏）</div><div class="wx-p-bar"><div class="wx-p-fill" style="width:8%;background:var(--water);color:var(--water)"></div></div><div class="wx-p-desc">隐藏 · 学历桥</div></div></div>
+  <div class="wx-sec-title" style="margin-top:32px">五行生克动态矩阵</div><div class="wx-matrix-container"><div class="wx-canvas-wrap"><canvas id="wxCanvas"></canvas><div class="wx-note">节点光晕与连线流动代表能量生克</div></div><div class="wx-flow-desc"><strong style="color:var(--pb);font-size:1.05rem;display:block;margin-bottom:12px">五行能量流通剖析</strong>原局土金合围，土生金，金克木，形成强烈的现实与规则压力。<br><br><b>阻塞点（病）：</b>戌丑未三土牵扯，双辛正官夹身，容易表现为家庭期待、申请手续、成绩排名、身份安全感同时压来。<br><br><b>通关钥（药）：</b>火先温局，木再伸展，水印作桥。换言之，语言成绩、表达能力、文书作品、导师推荐与规范申请，才是移民倾向的真正钥匙。</div></div>
+</section>
+
+<section class="section"><div class="sec-hd"><div class="sec-num">贰</div><div class="sec-ti-wrap"><div class="sec-ti">地势与能量曲线（十二长生 · 以日主甲木统一论）</div><div class="sec-en">EARTHLY BRANCHES STATES & ENERGY DYNAMICS</div><div class="sec-intro">四柱十二长生统一以甲木日主论：年戌为养，月丑为冠带，日寅为临官，时未为墓。能量不是一路低迷，而是早年受土墙庇护与限制，中段靠寅禄站住，后期入库沉淀资源。</div></div></div><div class="dishi-grid"><div class="ss-col"><div class="ss-col-title" style="color:var(--earth)">年柱 ·【养】甲木在戌</div><div class="ss-desc">早年环境有庇护、有门槛，也有家族规矩与地域边界。它给安全感，也容易让人觉得世界被墙围住。</div></div><div class="ss-col"><div class="ss-col-title" style="color:var(--earth)">月柱 ·【冠带】甲木在丑</div><div class="ss-desc">月令为人生规则中心，冠带主学业规训、社会评价、证书标准。你很早就会在意成绩、排名和正式认可。</div></div><div class="ss-col" style="border-color:rgba(122,222,148,0.5);background:rgba(90,184,108,0.08)"><div class="ss-col-title" style="color:var(--wood)">日柱 ·【临官】甲木在寅</div><div class="ss-desc">日坐禄地，是全盘最硬的底气。离开原土壤也能自立，越到关键时刻越不软。</div></div><div class="ss-col"><div class="ss-col-title" style="color:var(--earth)">时柱 ·【墓】甲木在未</div><div class="ss-desc">未来资源入库，晚运重沉淀。出国、学历、身份、职业平台会逐渐变成实际资产。</div></div></div><div class="card"><div class="card-ti">地支问题专项：戌丑未三库成势，逢辰则四库全开</div><div class="quote">《三命通会》论辰戌丑未为四库，库者，收藏也；库开则藏物出，库闭则事多滞。此盘原局已有戌、丑、未三库，土气成围，财星、现实、家宅、身份与身体脾胃压力皆由此起。</div><p><strong>原局三库：</strong>年支戌、月支丑、时支未，三土夹住日支寅木。戌为火库，丑为金库，未为木库；库多则资源可积累，但早年也容易被家庭、地域、学业标准、资金成本与身份安全感层层收束。你不是没有机会，而是机会常被“要不要稳、钱够不够、手续能不能过、家里是否同意”这些现实问题包住。</p><p><strong>四库全开：</strong>命局缺辰，逢辰年、辰月或大运流年引辰，辰戌冲、丑未冲同时牵动，四库俱应。库开之年不是单纯吉凶，而是“旧结构被翻出来重新安放”：房屋居住、城市迁移、专业方向、家庭关系、资金证明、身份路径、身体作息都会被迫整理。若你提前准备，它是开库取财、开库取印；若毫无准备，它就会表现为材料反复、家庭拉扯、脾胃湿困、焦虑堆积。</p></div><div class="rt-timeline"><div class="rt-title">四库触发时间线</div><div class="rt-items"><div class="rt-item"><div class="rt-line"><div class="rt-dot mid"></div><div class="rt-connector"></div></div><div class="rt-content"><div class="rt-year">2027 丁未 <span class="rt-tag warm">未库重启</span></div><div class="rt-gz">成因：流年未与原局时支未伏吟，又牵动戌丑未三土。</div><div class="rt-desc">判断：预算、家庭沟通、材料清单与住宿安排会成为主题。建议：把出国/升学计划做成表格，逐项核验，不可只凭情绪推进。</div></div></div><div class="rt-item"><div class="rt-line"><div class="rt-dot high"></div><div class="rt-connector"></div></div><div class="rt-content"><div class="rt-year">2028 戊申 <span class="rt-tag hot">冲寅带动库压</span></div><div class="rt-gz">成因：申冲日支寅，外部迁移冲击自身根基，三土库随之施压。</div><div class="rt-desc">判断：迁移机会与现实压力同时出现。建议：主动迎接城市/学校转换，并提前处理资金、签证、体检、住宿等硬条件。</div></div></div><div class="rt-item"><div class="rt-line"><div class="rt-dot mid"></div><div class="rt-connector"></div></div><div class="rt-content"><div class="rt-year">2030 庚戌 <span class="rt-tag">戌库再临</span></div><div class="rt-gz">成因：流年戌与年支戌相应，火库与现实责任被重新点名。</div><div class="rt-desc">判断：身份落地、居住稳定、专业选择与家庭期待需要定案。建议：少拖延，凡涉及合同、住宿、学费与签证的事项，务必留证。</div></div></div><div class="rt-item"><div class="rt-line"><div class="rt-dot high"></div></div><div class="rt-content"><div class="rt-year">2036 丙辰 <span class="rt-tag hot">四库全开</span></div><div class="rt-gz">成因：辰来补齐辰戌丑未，且辰戌冲、丑未冲并发。</div><div class="rt-desc">判断：人生结构大整理，可能涉及长期城市、房产居住、学历身份、事业赛道与家庭边界。建议：提前两年建立现金流、法律文件、身份路径和健康管理，不宜临时硬冲。</div></div></div></div></div></section>
+
+<section class="section"><div class="sec-hd"><div class="sec-num">叁</div><div class="sec-ti-wrap"><div class="sec-ti">纳音五行与灵魂底色：厚土墙垣与大溪远流</div><div class="sec-en">NA YIN · MELODIC ELEMENTS ANALYSIS</div><div class="sec-intro">年纳音屋上土，月为壁上土，日为大溪水，时为路旁土。外在是土的稳定与规矩，内在却藏着流动、远方、迁移与跨文化的水象。</div></div></div><div class="dishi-grid"><div class="ss-col"><div class="ss-col-title">丙戌 ·【屋上土】</div><div class="ss-rule">屋土覆人，有庇护亦有遮蔽。</div><div class="ss-desc">家族与地域背景给安全壳，但也容易形成“不能轻易离开”的心理牵引。</div></div><div class="ss-col"><div class="ss-col-title">辛丑 ·【壁上土】</div><div class="ss-rule">壁上之土，重秩序、边界与门槛。</div><div class="ss-desc">学校、制度、官方审核是人生主轴，越走正规路径越能打开。</div></div><div class="ss-col"><div class="ss-col-title" style="color:var(--water)">甲寅 ·【大溪水】</div><div class="ss-rule">大溪之水，流而有源。</div><div class="ss-desc">日柱纳音见水，说明内在并不板滞，海外、语言、学术流动皆有象。</div></div><div class="ss-col"><div class="ss-col-title">辛未 ·【路旁土】</div><div class="ss-rule">路旁之土，承车马往来。</div><div class="ss-desc">时柱带“路”象，未来事业与居住地多与迁移、平台转换、远方落地有关。</div></div></div></section>
+
+<section class="section"><div class="sec-hd"><div class="sec-num">肆</div><div class="sec-ti-wrap"><div class="sec-ti">十神潜意识与性格：官财夹身，食神破寒</div><div class="sec-en">TEN GODS · SUBCONSCIOUS MATRIX</div><div class="sec-intro">双辛正官让你天然在意规则、排名、录取、身份与标准；三土财星让现实压力、家庭成本、资金闭环很早进入视野；丙火食神则是破局之处，代表表达、考试发挥、文书作品与可见度。此处不是泛泛谈性格，而是判断你学业、出国、事业能否成事的底层驱动力。</div></div></div><div class="tg-chart-box"><div class="card-ti" style="margin-bottom:18px">十神核心驱动力分布矩阵（满编十行 · 含藏干）</div>
+<div class="tg-row"><div class="tg-label-wrap"><span class="tg-label" style="color:var(--metal)">正官</span><span class="tg-sub">辛月干/辛时干/藏辛</span></div><div class="tg-track"><div class="tg-fill" style="width:23%;background:var(--metal);box-shadow:0 0 8px var(--metal)"></div></div><div class="tg-pct">23%</div></div>
+<div class="tg-row"><div class="tg-label-wrap"><span class="tg-label" style="color:var(--earth)">正财</span><span class="tg-sub">己丑/己未</span></div><div class="tg-track"><div class="tg-fill" style="width:21%;background:var(--earth)"></div></div><div class="tg-pct">21%</div></div>
+<div class="tg-row"><div class="tg-label-wrap"><span class="tg-label" style="color:var(--wood)">比肩</span><span class="tg-sub">甲日/寅藏甲</span></div><div class="tg-track"><div class="tg-fill" style="width:18%;background:var(--wood)"></div></div><div class="tg-pct">18%</div></div>
+<div class="tg-row"><div class="tg-label-wrap"><span class="tg-label" style="color:var(--earth)">偏财</span><span class="tg-sub">戊戌/寅藏戊</span></div><div class="tg-track"><div class="tg-fill" style="width:13%;background:var(--earth)"></div></div><div class="tg-pct">13%</div></div>
+<div class="tg-row"><div class="tg-label-wrap"><span class="tg-label" style="color:var(--fire)">食神</span><span class="tg-sub">丙年干/寅藏丙</span></div><div class="tg-track"><div class="tg-fill" style="width:12%;background:var(--fire);box-shadow:0 0 8px var(--fire)"></div></div><div class="tg-pct">12%</div></div>
+<div class="tg-row"><div class="tg-label-wrap"><span class="tg-label" style="color:var(--water)">正印</span><span class="tg-sub">癸藏丑</span></div><div class="tg-track"><div class="tg-fill" style="width:8%;background:var(--water)"></div></div><div class="tg-pct">8%</div></div>
+<div class="tg-row"><div class="tg-label-wrap"><span class="tg-label" style="color:var(--fire)">伤官</span><span class="tg-sub">戌未藏丁</span></div><div class="tg-track"><div class="tg-fill" style="width:8%;background:var(--fire)"></div></div><div class="tg-pct">8%</div></div>
+<div class="tg-row"><div class="tg-label-wrap"><span class="tg-label" style="color:var(--wood)">劫财</span><span class="tg-sub">未藏乙</span></div><div class="tg-track"><div class="tg-fill" style="width:5%;background:var(--wood)"></div></div><div class="tg-pct">5%</div></div>
+<div class="tg-row"><div class="tg-label-wrap"><span class="tg-label empty">七杀</span><span class="tg-sub">原局不透</span></div><div class="tg-track"><div class="tg-fill empty" style="width:0%"></div></div><div class="tg-pct empty">0%</div></div>
+<div class="tg-row"><div class="tg-label-wrap"><span class="tg-label empty">偏印</span><span class="tg-sub">原局不透</span></div><div class="tg-track"><div class="tg-fill empty" style="width:0%"></div></div><div class="tg-pct empty">0%</div></div></div><div class="card"><div class="card-ti">十神极化深度剖析</div><p><strong>正官强：</strong>正官为规则、资格、名分、审查、录取与身份。你命局月时双辛透出，说明你的人生往往绕不开制度关口：考试、申请、签证、证书、名校、正规机构。其利在于适合走官方路径，弊在于容易把外界标准内化为压力，形成怕错、怕落后、怕不被认可的心理。</p><p><strong>财星重：</strong>戌丑未三土成势，财星不只是钱，也代表现实成本、家庭意见、居住地、资源调配。若要形成移民路径，不能只凭情绪或向往，而要做资金证明、国家备选、学费预算、住宿方案、身份路径的闭环。财星重的人，一旦规划扎实，反而能把远方落成实地。</p><p><strong>食神可用：</strong>丙火透年，寅中藏丙，是全局最重要的破寒之光。真正打开你命局的不是继续被标准压着，而是把能力变成可见成果：语言、文书、面试、论文、项目、竞赛、推荐信。凡是能让别人看见你、理解你、认可你的内容，都是用神在发力。</p></div><div class="card"><div class="card-ti">官财成局的行为模式：标准化、证据链与SOP能力</div><p><strong>双正官：</strong>月干辛、时干辛同透，说明你天然会把世界理解为规则、标准、名分、审核与边界。你适合进入高度规范化的系统：法律、合规、公共政策、审计风控、数据治理、底层代码架构、学术申请、签证与身份路径。越是有客观标准、清晰流程、可复核证据的领域，越能发挥你的稳定度。</p><p><strong>三财成围：</strong>戌、丑、未三土并见，财星不仅是钱，更是现实成本、资源配置、家庭期待、时间预算与落地能力。它会让你很早考虑“是否可行、能否承担、材料是否齐全、结果能否兑现”。若无火木疏通，财官会变成焦虑；若有计划表、证据链与阶段性交付，财官反而能成为你建立专业壁垒的根基。</p><p><strong>食神泄秀：</strong>年干丙火不是装饰，而是官财压力的出口。你不适合只在脑中反复推演，必须把逻辑转成可以被看见、被审查、被引用的成果：研究报告、代码项目、作品页面、申请文书、演讲展示、案例分析、标准化履历。所谓“火来泄秀”，就是把内在严谨变成外部可验证的专业能力。</p></div></section>
+
+<section class="section"><div class="sec-hd"><div class="sec-num">伍</div><div class="sec-ti-wrap"><div class="sec-ti">食神泄秀·才华密码与申请表达</div><div class="sec-en">TALENT · OUTPUT · EXPRESSION</div><div class="sec-intro">丙火食神透年，寅中亦藏丙。才华不是外放炫技，而是把官财带来的标准、压力与复杂逻辑，翻译成作品、成绩、文书、项目、页面、报告与面试表现。</div></div></div><div class="yixiu-box"><div class="yixiu-ti">食神破寒：把规训压力变成可被看见的专业能力</div><p>你适合从现在开始积累能交付、能展示、能被审查的成果：语言成绩、研究小论文、竞赛项目、社会实践、作品集、代码/页面项目、案例分析、推荐信与标准化履历。《子平真诠》有“有病方为贵，无伤不是奇”之意，此局之病在寒湿土金太重，药在火来泄秀、木来舒展。火越亮，官星压力越能转化为录取、证书、身份与正式平台；作品越具体，财星的现实成本越能被看见的价值抵消。</p></div><div class="ss-grid"><div class="ss-item"><div class="ss-name" style="color:var(--fire)">语言与面试</div><div class="ss-rule">食神主表达，官星主审核。</div><div class="ss-desc">适合训练英语口语、presentation、面试叙事，把经历讲成有逻辑的故事。</div></div><div class="ss-item"><div class="ss-name" style="color:var(--fire)">文书与写作</div><div class="ss-rule">火为可见度，印为学术承接。</div><div class="ss-desc">申请文书、研究陈述、政策分析、法律/社会科学写作都能加分。</div></div><div class="ss-item"><div class="ss-name" style="color:var(--fire)">项目型学习</div><div class="ss-rule">食神落成果，财官看结果。</div><div class="ss-desc">比死记硬背更适合用项目、实习、竞赛、研究成果、代码页面或案例报告来证明能力；每一个可交付成果，都是把官财压力转成专业信用。</div></div></div></section>
+
+<section class="section"><div class="sec-hd"><div class="sec-num">陆</div><div class="sec-ti-wrap"><div class="sec-ti">神煞全景与大盘锚点：贵人、印绶与孤星并行</div><div class="sec-en">DIVINE STARS · FULL CARD ANALYSIS</div><div class="sec-intro">神煞是对原局能量的精细标注，不可脱离格局单独断事。本节逐项拆解，并在副标题处标明成因：它为何出现、落在哪一柱、怎样与学业、身份、移民倾向、关系及身心状态发生关联。</div></div></div><div class="ss-grid">
+<div class="ss-item"><div class="ss-name">天印 · 年柱</div><div class="ss-rule">成因：年柱见天印，印星类神煞落早年宫。</div><div class="ss-desc">早年即有学习吸收与师长缘，家庭或成长阶段容易重视教育、规矩与文凭。</div></div><div class="ss-item"><div class="ss-name">天印 · 日柱</div><div class="ss-rule">成因：日柱见天印，印星类神煞落自身宫。</div><div class="ss-desc">你自身有读书吸收力，适合靠学历、证书、导师与专业体系建立安全感。</div></div>
+<div class="ss-item"><div class="ss-name">国印 · 年柱</div><div class="ss-rule">成因：年柱见国印，国印主官方文书与正式名分。</div><div class="ss-desc">早年家宅与教育路径重正式认可，适合把成绩、证书、材料做成可被审查的档案。</div></div><div class="ss-item"><div class="ss-name">国印 · 月柱</div><div class="ss-rule">成因：月柱见国印，国印落成长环境与学业宫。</div><div class="ss-desc">利学校体系、成绩单、官方项目、申请平台。月柱国印越规范，越能打开学业与身份通道。</div></div><div class="ss-item"><div class="ss-name">国印 · 日柱</div><div class="ss-rule">成因：日柱见国印，国印落自身宫。</div><div class="ss-desc">你个人适合靠资格、证书、推荐信与正式身份立身，移民倾向宜走学历/资格/制度通道。</div></div>
+<div class="ss-item"><div class="ss-name">华盖 · 年柱</div><div class="ss-rule">成因：年柱丙戌见华盖，主孤高、才思、玄学审美与研究气。</div><div class="ss-desc">适合深度研究、艺术审美、独立写作与专业钻研；但华盖亦主清冷，不宜把自己长期关在单一评价系统里。</div></div>
+<div class="ss-item"><div class="ss-name">墓杀 · 年柱</div><div class="ss-rule">成因：年柱丙戌见墓杀，杀气入库，压力多藏于家宅与早年环境。</div><div class="ss-desc">早年外部规矩不一定明说，却会形成隐性约束。离开原环境后，压力反而有机会转化为自律与执行力。</div></div>
+<div class="ss-item"><div class="ss-name">天乙贵人 · 月柱丑</div><div class="ss-rule">成因：「甲戊庚见牛羊」，甲日见丑为天乙，落月支。</div><div class="ss-desc">成长、学业、申请、学校制度中容易遇到关键帮助。老师、顾问、行政流程皆可成为贵人载体。</div></div><div class="ss-item"><div class="ss-name">天乙贵人 · 时柱未</div><div class="ss-rule">成因：「甲戊庚见牛羊」，甲日见未为天乙，落时支。</div><div class="ss-desc">未来事业、身份、晚景有贵人余力。越到后期，正式平台与专业资格越能护身。</div></div>
+<div class="ss-item"><div class="ss-name">寡宿 · 月柱</div><div class="ss-rule">成因：月柱见寡宿，孤星落成长环境。</div><div class="ss-desc">同龄圈未必同频，读书阶段容易有独处感。少而精的人际比热闹社交更适合你。</div></div><div class="ss-item"><div class="ss-name">寡宿 · 时柱</div><div class="ss-rule">成因：时柱见寡宿，孤星落未来宫。</div><div class="ss-desc">未来关系与事业都需要保留自主空间，不宜为了安全感过早绑定或牺牲城市选择。</div></div>
+<div class="ss-item"><div class="ss-name">白衣 · 月柱</div><div class="ss-rule">成因：月柱辛丑见白衣，白衣多与敏感、照护、身体感受有关。</div><div class="ss-desc">压力期要特别留意睡眠、免疫、皮肤、脾胃与情绪紧绷。学业和申请越忙，越不能用熬夜硬扛。</div></div>
+<div class="ss-item"><div class="ss-name">德秀 · 月柱</div><div class="ss-rule">成因：月柱见德秀，才名之星落学业宫。</div><div class="ss-desc">适合通过论文、竞赛、研究陈述与推荐信塑造可信度，学业评价可借德秀之气。</div></div><div class="ss-item"><div class="ss-name">德秀 · 时柱</div><div class="ss-rule">成因：时柱见德秀，才名之星落未来宫。</div><div class="ss-desc">后期事业适合靠专业口碑、作品质量、课程咨询或研究成果建立影响力。</div></div>
+<div class="ss-item"><div class="ss-name">绞煞 · 月柱</div><div class="ss-rule">成因：月柱辛丑见绞煞，绞煞主纠缠、手续、反复核验。</div><div class="ss-desc">移民材料、签证、合同、租房、学校系统填报，都要清单化管理。凡重要文件，务必留痕、复核、备份。</div></div>
+<div class="ss-item"><div class="ss-name">空亡 · 月柱</div><div class="ss-rule">成因：月柱辛丑落旬空，空亡落成长与学业宫。</div><div class="ss-desc">容易对原环境、学校评价或家庭期待产生落空感。空亡不等于无成，而是提醒你不要只靠外界认可定义自己。</div></div>
+<div class="ss-item"><div class="ss-name">福星 · 日柱</div><div class="ss-rule">成因：日柱甲寅见福星，福星落于自身宫。</div><div class="ss-desc">关键节点常有缓冲与转圜。遇到申请延迟、材料补交、选择摇摆时，不宜一时悲观，往往还有第二方案。</div></div>
+<div class="ss-item"><div class="ss-name">孤鸾 · 日柱</div><div class="ss-rule">成因：日柱甲寅见孤鸾，孤鸾落夫妻/自我宫。</div><div class="ss-desc">情感上独立、标准高，不适合为了安全感过早绑定。感情宜晚熟，先把学业、城市、身份和事业路径站稳。</div></div>
+<div class="ss-item"><div class="ss-name">日德 · 日柱</div><div class="ss-rule">成因：日柱甲寅见日德，德星坐日主自身。</div><div class="ss-desc">越守规则、越走正道，越容易得护持。此星也提示你适合做有伦理感、公共性或专业责任的工作。</div></div>
+<div class="ss-item"><div class="ss-name">八专 · 日柱</div><div class="ss-rule">成因：日柱甲寅见八专，专气落于日柱。</div><div class="ss-desc">学习能钻，做事能专，但情绪也容易钻牛角尖。要把专注导向专业训练，不要导向自我怀疑。</div></div>
+<div class="ss-item"><div class="ss-name">禄神 · 寅</div><div class="ss-rule">成因：「甲禄在寅」，日支寅即为甲木禄地。</div><div class="ss-desc">这是全盘底气所在。你并非弱到不能动，而是需要适合的空间与平台；一旦离开不合适的土壤，反而能立住。</div></div>
+<div class="ss-item"><div class="ss-name">吞陷煞 · 日柱</div><div class="ss-rule">成因：日柱见吞陷煞，煞入自身宫。</div><div class="ss-desc">压力容易往心里吞，表面懂事，内里紧绷。申请季、换城市、考试期要有运动、表达和外部咨询通道。</div></div>
+<div class="ss-item"><div class="ss-name">天官 · 时柱</div><div class="ss-rule">成因：时柱辛未见天官，官星类吉曜落未来宫。</div><div class="ss-desc">晚运事业适合正规机构、专业资格、国际平台。越到后期，正式身份、职位名分、行业认证越重要。</div></div>
+<div class="ss-item"><div class="ss-name">金舆 · 时柱</div><div class="ss-rule">成因：时柱见金舆，金舆主车马、体面与资源承载。</div><div class="ss-desc">后期生活质量不差，适合把专业能力转成稳定身份与实际资源。金舆亦利远行交通与平台接引。</div></div>
+<div class="ss-item"><div class="ss-name">月破 · 时柱</div><div class="ss-rule">成因：时柱辛未见月破，破星落未来宫。</div><div class="ss-desc">未来容易有转专业、换城市、迁居、远行、身份路径调整。破不是坏，破旧格局才能开新路。</div></div>
+<div class="ss-item"><div class="ss-name">墓库 · 时柱</div><div class="ss-rule">成因：时支未为木墓，墓库落未来宫。</div><div class="ss-desc">资源入库，越往后越重积累：学历、身份、房产、资质、声望都会慢慢沉淀，忌急功近利。</div></div>
+<div class="ss-item"><div class="ss-name">攀鞍 · 时柱</div><div class="ss-rule">成因：时柱辛未见攀鞍，主借势登阶。</div><div class="ss-desc">要借学校、导师、机构、项目、城市平台之势。你适合站在更大的系统里上升，而不是单打独斗。</div></div>
+<div class="ss-item"><div class="ss-name">勾煞 · 时柱</div><div class="ss-rule">成因：时柱辛未见勾煞，主牵连、口舌、文书勾连。</div><div class="ss-desc">海外手续、合租合同、合作关系、身份材料要边界清楚。越是关键文件，越不能凭口头承诺。</div></div>
+<div class="ss-item"><div class="ss-name">童子 · 时柱</div><div class="ss-rule">成因：时柱见童子，敏感星落未来宫。</div><div class="ss-desc">职业必须有意义感，不适合只为钱或面子选路。若长期做无价值感的事，身心会明显消耗。</div></div>
+</div></section>
+
+<section class="section"><div class="sec-hd"><div class="sec-num">柒</div><div class="sec-ti-wrap"><div class="sec-ti">原局核心交锋与太岁合冲预警</div><div class="sec-en">CLASHES · TAI SUI · ANNUAL WARNING</div><div class="sec-intro">命局静而岁运动，真正的事象往往由太岁触发。《渊海子平》重视岁运并临、冲刑会合；《三命通会》亦言太岁为一年之主。戌丑未三刑构成现实压力底层结构，未来申年冲日支寅，既是迁移，也是折腾；冲得好是主动转场，冲得差则容易被手续、身体、家庭意见推着走。</div></div></div><div class="card"><div class="card-ti">原局底层逻辑：三土夹木，双官立规</div><p><strong>戌丑未三刑：</strong>家庭期待、资金、城市、身份安全感互相牵扯。重大迁移必须提前算账、备材料、留备选。</p><p><strong>双辛正官：</strong>规则意识强，利申请审核与正规平台，也带焦虑、怕错和完美主义。</p><p><strong>寅为日禄：</strong>自身底气不弱，最怕不是出远门，而是长期待在不适合的土壤里无法伸展。</p></div><div class="taisui-box"><h3>太岁专项板块：岁君临门，先辨冲合刑害</h3><p>太岁不是单纯吉凶标签，而是一年气候的总开关。你这张盘最要紧的太岁触发有三类：一是申来冲寅，动自身根基与迁移宫；二是酉来强化官星审核，动录取、签证、身份、规则；三是子亥水旺，引动印星，利学历与海外制度通道。故未来判断必须按“太岁触发点—大运背景—原局承受力”三层看。</p><p><strong>2028戊申为重点太岁：</strong>申冲日支寅，日支为自身根基、行动宫、配偶宫，冲则动。此年不宜被动等待，应主动规划申请、迁移、转专业、换城市；若材料未备，则冲象容易转为焦虑、家庭争执、身体疲惫与手续卡顿。</p></div><div class="rt-timeline"><div class="rt-title">太岁合冲与关键年份预警</div><div class="rt-items"><div class="rt-item"><div class="rt-line"><div class="rt-dot mid"></div><div class="rt-connector"></div></div><div class="rt-content"><div class="rt-year">2026 丙午 <span class="rt-tag hot">火旺解寒</span></div><div class="rt-gz">成因：午火太岁到位，丙火透年与寅中丙火相应，食神发用。</div><div class="rt-desc">判断：利考试、语言、表达、申请材料。建议：把成绩、文书、面试、作品集提前做亮，这是补火的关键年。</div></div></div><div class="rt-item"><div class="rt-line"><div class="rt-dot mid"></div><div class="rt-connector"></div></div><div class="rt-content"><div class="rt-year">2027 丁未 <span class="rt-tag warm">未土入局</span></div><div class="rt-gz">成因：未动时柱，与原局戌丑同成土势，财库与现实清单被推到台前。</div><div class="rt-desc">判断：材料、预算、家庭沟通、推荐人、国家备选都要落实。建议：压力虽增，但可借此把计划落地。</div></div></div><div class="rt-item"><div class="rt-line"><div class="rt-dot high"></div><div class="rt-connector"></div></div><div class="rt-content"><div class="rt-year">2028 戊申 <span class="rt-tag hot">申冲寅 · 迁移主峰</span></div><div class="rt-gz">成因：太岁申冲日支寅，冲动自身根基、行动宫与迁移象。</div><div class="rt-desc">判断：移民倾向第一高概率窗口，主迁移、离家、交换、申请结果、专业转换。建议：手续、体检、住宿与资金证明提前完成。</div></div></div><div class="rt-item"><div class="rt-line"><div class="rt-dot mid"></div><div class="rt-connector"></div></div><div class="rt-content"><div class="rt-year">2029 己酉 <span class="rt-tag">官星审核</span></div><div class="rt-gz">成因：酉金太岁强化原局双辛正官，审核、规则、名分之象加重。</div><div class="rt-desc">判断：利录取、签证、正式平台，但金旺压木，心理压力大。建议：多国多校备选，不要把结果押在单一出口。</div></div></div><div class="rt-item"><div class="rt-line"><div class="rt-dot mid"></div></div><div class="rt-content"><div class="rt-year">2032 壬子 <span class="rt-tag">印星透出</span></div><div class="rt-gz">成因：壬子水旺，印星透出，引动学历、导师、证书与制度通道。</div><div class="rt-desc">判断：第二轮深造窗口。建议：重点争取硕士、研究、奖学金、导师资源与长期身份规划。</div></div></div></div></div></section>
+
+<section class="section"><div class="sec-hd"><div class="sec-num">捌</div><div class="sec-ti-wrap"><div class="sec-ti">移民倾向专项论略：学历路径与身份窗口</div><div class="sec-en">MIGRATION · STUDY ABROAD · TIMING</div><div class="sec-intro">此盘有明显外流象：日柱纳音大溪水，时柱纳音路旁土，日坐寅禄，天乙双临，国印多见；当前己亥大运又带亥水印比暗助。你的“移民倾向”不宜理解为突然逃离，而更像通过学历、资格、语言、导师、项目与制度通道，在恰当年份自然换到更大的平台。</div></div></div><div class="card"><div class="card-ti">概率判断与年份段</div><div class="quote">《三命通会》论驿马，多主奔走迁移；《滴天髓》言“何知其人贵，官星有理会”，此局贵在官印可引、禄根可动。远行之象不在虚浮，而在制度之门被逐步打开。</div><p><strong style="color:var(--pb)">综合概率：中高，约70%左右。</strong>这个概率成立的前提，是你把它做成一条正规路径：语言成绩、GPA、项目经历、推荐信、文书、学校层级、资金证明、签证材料、国家备选，必须一项一项落地。若只是情绪上想走，而材料与成绩没有跟上，则概率会降到中等；若从2026开始系统准备，2028-2030的成行概率会明显抬升。</p><p><strong>第一窗口：2028-2030。</strong>2028戊申，申冲日支寅，日支为自我根基与行动宫，被冲则动，容易出现离家、换城市、交换、申请结果、专业转换、迁居、签证、身份选择等事件。这一年是“风动根摇”，好的一面是能动，风险是动得急、材料卡、身体累、家庭意见拉扯。2029己酉，官星审核更重，利正式录取、签证、资格确认，也代表心理压力加大；2030庚戌承接现实落地，重点在资金、住宿、身份与稳定生活。</p><p><strong>第二窗口：2032-2034。</strong>2031换入戊戌大运后，土重带来现实责任，但2032壬子、2033癸丑印星透出，正是学历、导师、研究、奖学金、长期身份规划再度发力的时间段。若第一窗口先出去读本科、交换或预科，第二窗口更像硕士、研究、奖学金、长期身份的二次升级；若第一窗口未完全成行，第二窗口仍可通过学历与专业资格重启。</p><p><strong>古籍合参：</strong>《滴天髓》言“何知其人贵，官星有理会”，此盘双辛正官明透，贵在能走制度；《三命通会》论驿马与纳音流动，日柱大溪水、时柱路旁土皆有远行换境之象。若以现代语境落地，便是学校制度、签证制度、导师制度、专业认证制度，而非无序漂移。故你的移民倾向不是“越远越好”，而是“越正规、越可续、越有身份闭环越好”。</p></div><div class="warn-box"><h3>执行建议：循序渐进，不要临阵起意</h3><p>你最适合的是“慢慢把门打开”的走法。2026先补火：语言、表达、文书、面试、作品、竞赛；2027稳土：预算、家庭沟通、材料清单、国家备选；2028应冲：投递、交换、转场、签证；2029守官：等待审核、补材料、争取正式身份；2030落地：住处、资金、社交、身体节律。忌只押一个国家、一个学校、一个专业，也忌把移民规划说成对抗家庭或环境的情绪行为。你的盘更适合用成绩和制度说话，让离开显得顺理成章。</p></div></section>
+
+<section class="section"><div class="sec-hd"><div class="sec-num">玖</div><div class="sec-ti-wrap"><div class="sec-ti">未来学业：官印之路，火来破寒</div><div class="sec-en">ACADEMICS · QUALIFICATIONS · APPLICATION</div><div class="sec-intro">国印、天印、天乙、德秀齐，正官双透，说明你不是没有读书命，而是更适合在规则清楚、评价明确、证书有含金量的体系里发力。短板不是智力，而是寒土重、官星重时容易怕错、拖延、内耗，把外界标准变成心理负担。</div></div></div><div class="card"><div class="card-ti">学业底盘：适合规范体系与正式资格</div><div class="quote">《渊海子平》重“官印相生”，官主名分，印主文凭。你原局正官明透、印星暗藏，逢岁运引动时，最容易通过学校、导师、证书、官方项目获得上升通道。</div><p>你适合走可被量化、可被认证、可被推荐的学业路线。越是有明确评分标准、申请规则、资格门槛的体系，越能激发你的正官优势；越是靠临场关系、模糊承诺、随意发挥的环境，越容易让你不安。未来若考虑海外本科、硕士或交换，重点不只是“去哪”，而是该平台能否给你清晰课程、导师资源、研究机会、实习接口和后续身份路径。</p><p>专业方向上，宜选择官印财火能够同时用上的领域：法律与合规、国际关系、公共政策、金融风控、审计咨询、教育研究、心理/公共健康、数据治理、社会科学研究、国际组织或跨境项目管理。若走纯艺术，也要结合策展、传播、教育、研究或商业管理，避免单靠情绪表达。</p></div><div class="rt-timeline"><div class="rt-title">学业时间线（2026-2034）</div><div class="rt-items"><div class="rt-item"><div class="rt-line"><div class="rt-dot mid"></div><div class="rt-connector"></div></div><div class="rt-content"><div class="rt-year">2026 丙午 <span class="rt-tag hot">考试表达上扬</span></div><div class="rt-gz">成因：丙午火旺，食神透亮，正能化解寒土重压。</div><div class="rt-desc">判断：适合冲语言成绩、竞赛、presentation、申请文书初稿。建议：越主动表达，越能把官星压力转成录取优势。</div></div></div><div class="rt-item"><div class="rt-line"><div class="rt-dot mid"></div><div class="rt-connector"></div></div><div class="rt-content"><div class="rt-year">2027 丁未 <span class="rt-tag warm">材料与预算年</span></div><div class="rt-gz">成因：丁未流年动时柱未库，现实资源、预算与材料宫被打开。</div><div class="rt-desc">判断：整理GPA、推荐人、资金证明、国家与专业备选。建议：此年不宜只凭热情，必须把每个环节落表。</div></div></div><div class="rt-item"><div class="rt-line"><div class="rt-dot high"></div><div class="rt-connector"></div></div><div class="rt-content"><div class="rt-year">2028-2029 戊申/己酉 <span class="rt-tag hot">申请与录取窗口</span></div><div class="rt-gz">成因：申冲日支寅启动迁移，酉金继而强化官星审核。</div><div class="rt-desc">判断：迁移、交换、录取、签证、转专业概率上升。建议：2028主动投递，2029重审核与结果确认。</div></div></div><div class="rt-item"><div class="rt-line"><div class="rt-dot mid"></div></div><div class="rt-content"><div class="rt-year">2032-2033 壬子/癸丑 <span class="rt-tag">深造升级窗口</span></div><div class="rt-gz">成因：壬子、癸丑印星连续透出，学历、导师、奖学金与制度通道被引动。</div><div class="rt-desc">判断：适合硕士、研究型项目、奖学金、长期身份和导师资源布局。建议：作为第二轮学历跃升点重点经营。</div></div></div></div></div><div class="oppo-box"><h3>给你的学业建议</h3><p>从命理上看，火为第一用神，落到现实就是表达、呈现、考试输出、文书与面试。你不能只做“安静努力的人”，还要学会把努力变成可见材料。每一段学习经历都要留下证据：成绩单、论文、项目链接、推荐人、证书、presentation、实习证明。你越早建立个人档案，2028前后的迁移窗口越容易被接住。</p></div></section>
+
+<section class="section"><div class="sec-hd"><div class="sec-num">拾</div><div class="sec-ti-wrap"><div class="sec-ti">事业板块：规则行业里的跨境枝条</div><div class="sec-en">CAREER · TRACKS · PROFESSIONAL FIELD</div><div class="sec-intro">双辛正官是事业骨架，适合有门槛、有证书、有国际标准的领域；丙火食神是副引擎，未来要靠表达与专业影响力出圈。事业不是一开始就求自由，而是先拿到正式资格，再逐步建立自己的表达权与选择权。</div></div></div><div class="card"><div class="card-ti">制度型专业路线</div><p>适合法律合规、政策研究、金融风控、审计咨询、国际组织、教育科研、医疗/心理/公共健康管理。你不适合长期在规则混乱、承诺轻飘、没有资质沉淀的环境里消耗；你的事业更适合走“有门槛、有标准、有资质、有国际接口”的路线。</p></div><div class="card"><div class="card-ti">表达型破圈路线</div><p>你可以通过写作、演讲、研究报告、课程、咨询产品建立可见度。最佳形态是“专业资格为骨，表达影响力为翼”。若未来进入海外或跨境环境，语言、政策理解、文化转译能力会成为你的加分项；不宜只做纯执行岗位，更宜逐步走向研究、咨询、合规、管理、教育传播或公共议题表达。</p></div><div class="rt-timeline"><div class="rt-title">事业时间线</div><div class="rt-items"><div class="rt-item"><div class="rt-line"><div class="rt-dot mid"></div><div class="rt-connector"></div></div><div class="rt-content"><div class="rt-year">2028-2030 <span class="rt-tag hot">学历/身份先定</span></div><div class="rt-gz">成因：2028申冲寅引动迁移，2029酉金审核，2030戌土落地。</div><div class="rt-desc">判断：事业焦点不在立刻赚钱，而在学校、城市、身份、实习接口与第一段履历。建议：先换平台，再谈职业上升。</div></div></div><div class="rt-item"><div class="rt-line"><div class="rt-dot mid"></div><div class="rt-connector"></div></div><div class="rt-content"><div class="rt-year">2031-2040 戊戌大运 <span class="rt-tag warm">责任落地</span></div><div class="rt-gz">成因：戊戌大运土气加重，现实责任、身份落地与资源沉淀成为主轴。</div><div class="rt-desc">判断：适合稳定身份、学历、第一份专业岗位。建议：不要为了“稳定”放弃成长空间，避免被现实拖住。</div></div></div><div class="rt-item"><div class="rt-line"><div class="rt-dot high"></div></div><div class="rt-content"><div class="rt-year">2041-2050 丁酉大运 <span class="rt-tag hot">专业名声可起</span></div><div class="rt-gz">成因：丁火输出透出，酉金提供正式平台与行业名分。</div><div class="rt-desc">判断：前期资质若打牢，此运适合专业影响力、管理岗位、咨询/研究产品化与正式行业名声。建议：把专业能力产品化、课程化或管理化。</div></div></div></div></div></section>
+
+<section class="section"><div class="sec-hd"><div class="sec-num">拾壹</div><div class="sec-ti-wrap"><div class="sec-ti">地理风水与全球择城：向木火处生，借水印远行</div><div class="sec-en">LOCATION · FENGSHUI · GLOBAL CHOICE</div><div class="sec-intro">本局最需要木火空间，其次借水印为桥。《滴天髓》谓“甲木参天，脱胎要火”，《穷通宝鉴》论冬木亦以丙火为先。择地不只是看远近，而是看一座城市能否给你日照、表达场、学术制度、签证路径、导师资源与长期身份闭环。</div></div></div><div class="geo-map"><svg viewBox="0 0 900 220" preserveAspectRatio="none" aria-label="移民倾向地理路线简图"><defs><linearGradient id="gmap" x1="0" x2="1"><stop offset="0" stop-color="rgba(122,222,148,.18)"/><stop offset="1" stop-color="rgba(96,168,240,.14)"/></linearGradient></defs><rect x="0" y="0" width="900" height="220" fill="url(#gmap)" opacity=".42"/><path class="zone hot" d="M95,92 C135,58 212,64 250,102 C220,146 144,151 95,128 Z"/><path class="zone water" d="M356,77 C409,48 491,61 536,106 C493,150 405,154 354,122 Z"/><path class="zone" d="M653,76 C711,38 808,56 842,105 C803,159 710,166 650,123 Z"/><path class="route" d="M182,111 C276,64 360,72 445,108 C530,143 617,126 738,106"/><circle class="pin hot" cx="182" cy="111" r="7"/><circle class="pin" cx="445" cy="108" r="7"/><circle class="pin" cx="738" cy="106" r="7"/><text class="map-title" x="38" y="38">木火取势 · 水印为桥</text><text class="map-label" x="130" y="176">国内南向资源带</text><text class="map-label" x="390" y="176">亚洲制度节点</text><text class="map-label" x="690" y="176">欧美澳新学术圈</text><text class="map-label" x="34" y="204">路线逻辑：先以木火补表达与成长，再借水印承接学历、签证、导师、长期身份。</text></svg></div><div class="card"><div class="card-ti">地理取象总论</div><p>甲木生于丑月，寒湿土重，局中戌丑未三土围身，双辛正官夹木。若长期处在过冷、过燥、评价体系单一而资源不足的地域，容易表现为“被标准压住、被现实牵住、想走却走不动”。地理选择的核心不是迷信方向，而是寻找能让木火发用的生活结构：有日照、有语言环境、有表达舞台、有学术制度、有跨境接口。</p><p>《三命通会》论纳音“路旁土”有承车马往来之象，而你时柱即为路旁土；日柱纳音“大溪水”，亦有流动、远行、通渠之意。故地理上宜把“远方”做成制度路线，而非情绪性远离。城市越能提供清晰身份政策、透明申请制度、稳定学术平台，越合此局。</p></div><div class="geo-grid"><div class="geo-col"><div class="geo-thumb cn" data-label="江浙沪 · 粤闽 · 西南偏南"></div><div class="geo-col-ti">国内板块</div><div class="geo-desc"><span class="geo-tag" style="background:rgba(122,222,148,0.15);color:var(--wood)">优先</span>江浙沪、广东、福建、成都/重庆中偏南资源区。木火气较足，教育、实习、外语、跨境资源更容易形成连续路径。<br><span class="geo-tag" style="background:rgba(208,214,223,0.12);color:var(--metal)">谨慎</span>长期留在过冷、过燥、规则压迫强但资源不足的环境。</div></div><div class="geo-col"><div class="geo-thumb asia" data-label="新加坡 · 日本 · 香港"></div><div class="geo-col-ti">亚洲板块</div><div class="geo-desc"><span class="geo-tag" style="background:rgba(96,168,240,0.15);color:var(--water)">优先</span>新加坡、日本部分城市、香港等制度清晰且教育资源强的地方。适合用学历、证书、项目、实习衔接身份。<br><span class="geo-tag" style="background:rgba(232,108,79,0.12);color:var(--fire)">注意</span>水气太重地区需靠运动、日照、规律作息补火。</div></div><div class="geo-col"><div class="geo-thumb west" data-label="英美澳加 · 欧洲教育城"></div><div class="geo-col-ti">欧美澳新</div><div class="geo-desc"><span class="geo-tag" style="background:rgba(122,222,148,0.15);color:var(--wood)">优先</span>英语体系、研究体系、移民制度较透明地区，尤其适合公共政策、法律合规、教育研究、心理/公共健康、金融风控等方向。<br><span class="geo-tag" style="background:rgba(196,176,148,0.16);color:var(--earth)">关键</span>不要只看远方，要看专业、签证、资金和身份闭环。</div></div></div></section>
+
+<section class="section"><div class="sec-hd"><div class="sec-num">拾贰</div><div class="sec-ti-wrap"><div class="sec-ti">情缘婚运：官星太明，择偶宜晚不宜急</div><div class="sec-en">RELATIONSHIP · SPOUSE PALACE</div><div class="sec-intro">女命官星为对象星，双辛透出，容易被优秀、克制、有专业身份、有规则感的人吸引。但寡宿、孤鸾、八专并见，感情宜晚熟，不适合为了安全感过早绑定，更不宜让关系压过学业和移民路径。</div></div></div><div class="romance-diagram"><div class="romance-box"><div class="romance-box-ti">亲密底色</div><p>你对伴侣要求高，重精神秩序、能力、体面与责任。你能欣赏强者，但不能被强者压住自己的成长。真正适合你的关系，应当尊重你的学习路径、城市选择与长期身份规划。</p></div><div class="romance-box"><div class="romance-box-ti">择偶原则</div><p>宜选择稳定、有专业身份、有边界感、支持你成长的人；忌被短期情绪、控制欲、异地不确定性拖住。感情可以同行，但不能替代人生主线。</p></div></div><div class="card"><div class="card-ti">正缘画像：清贵克制，专业身份明确</div><p><strong>成因：</strong>女命以官星为对象星，此盘月干、时干双辛正官透出，日支寅为配偶宫，寅中藏甲丙戊，说明正缘既有规则感、专业性，也要能给你成长空间和火的鼓励。辛金之象为清、正、精、细，寅木之象为成长、远方、行动与新环境。</p><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px"><div style="background:rgba(5,10,6,0.55);border:1px solid rgba(208,214,223,0.22);border-radius:6px;padding:16px"><div class="card-ti" style="font-size:0.9rem;color:var(--metal)">外貌气质</div><p style="font-size:0.82rem;line-height:1.85">偏清瘦、干净、斯文，穿搭简洁，气质不张扬但有距离感。眼神理性，谈吐有分寸，重体面与秩序。</p></div><div style="background:rgba(5,10,6,0.55);border:1px solid rgba(122,222,148,0.22);border-radius:6px;padding:16px"><div class="card-ti" style="font-size:0.9rem;color:var(--wood)">性格底色</div><p style="font-size:0.82rem;line-height:1.85">责任感强，做事有计划，不喜欢情绪化拉扯。真正适合你的人，应当既稳定，又尊重你继续读书、迁移和成长。</p></div><div style="background:rgba(5,10,6,0.55);border:1px solid rgba(96,168,240,0.22);border-radius:6px;padding:16px"><div class="card-ti" style="font-size:0.9rem;color:var(--water)">职业背景</div><p style="font-size:0.82rem;line-height:1.85">多见法律合规、金融审计、理工技术、医学心理、教育研究、公共政策或跨国机构背景。身份越正式，越合官星之象。</p></div><div style="background:rgba(5,10,6,0.55);border:1px solid rgba(232,108,79,0.22);border-radius:6px;padding:16px"><div class="card-ti" style="font-size:0.9rem;color:var(--fire)">相遇场景</div><p style="font-size:0.82rem;line-height:1.85">更易在学校、考试、项目、实习、跨境申请、海外环境、导师圈层中遇见。不是热闹桃花，而是制度场域里的长期缘分。</p></div></div><p style="margin-top:16px"><strong>风险提示：</strong>双官太明，容易被“优秀但控制欲强”的人吸引。若对方要求你放弃学业、城市、身份路径，便是官星过重压木；真正的正缘应当帮你成材，而不是把你收进他的规则里。</p></div><div class="rt-timeline"><div class="rt-title">感情时间线</div><div class="rt-items"><div class="rt-item"><div class="rt-line"><div class="rt-dot mid"></div><div class="rt-connector"></div></div><div class="rt-content"><div class="rt-year">2026-2027 <span class="rt-tag warm">有好感但不宜定局</span></div><div class="rt-gz">成因：丙午、丁未连续补火，食伤引动表达与桃花可见度。</div><div class="rt-desc">判断：容易出现欣赏、暧昧或阶段性靠近。建议：以考试、材料、专业方向为先，不宜为了短期心动压缩学业与移民准备。</div></div></div><div class="rt-item"><div class="rt-line"><div class="rt-dot high"></div><div class="rt-connector"></div></div><div class="rt-content"><div class="rt-year">2028-2030 <span class="rt-tag hot">关系受迁移冲击</span></div><div class="rt-gz">成因：2028申冲日支寅，直接冲动配偶宫与自身根基。</div><div class="rt-desc">判断：学业申请、迁移、签证会强烈影响关系。建议：此阶段不宜为了感情牺牲移民窗口，能同行者留，拖拽者断。</div></div></div><div class="rt-item"><div class="rt-line"><div class="rt-dot mid"></div></div><div class="rt-content"><div class="rt-year">2032-2034 <span class="rt-tag">成熟选择期</span></div><div class="rt-gz">成因：壬子、癸丑印星透出，学历身份与自我定位更清楚。</div><div class="rt-desc">判断：关系质量趋于稳定，更适合认真筛选长期对象。建议：看对方是否支持你的专业、身份与城市规划，而非只看情绪浓度。</div></div></div></div></div></section>
+
+<section class="section"><div class="sec-hd"><div class="sec-num">拾叁</div><div class="sec-ti-wrap"><div class="sec-ti">体质与健康：寒湿土金，护肝木与脾胃</div><div class="sec-en">HEALTH · ELEMENTAL CARE</div><div class="sec-intro">此处只作体质倾向，不作医学诊断。土金重、木受压，压力期要留意脾胃、睡眠、皮肤、呼吸道、肩颈肝胆疏泄与焦虑紧绷。命理建议不能替代医疗判断，如有持续不适，应以专业医生意见为准。</div></div></div><div class="card"><p>调护重点：规律运动、晒太阳、早睡、少寒凉、少久坐。你这张盘最怕“心里紧、身体冷、长期坐、夜里耗”。火为第一用神，现实里就是日照、运动、表达、热量、规律作息；木为第二用神，现实里就是伸展、户外、成长型环境和稳定长期计划。</p></div><div class="rt-timeline"><div class="rt-title">健康与压力时间线</div><div class="rt-items"><div class="rt-item"><div class="rt-line"><div class="rt-dot mid"></div><div class="rt-connector"></div></div><div class="rt-content"><div class="rt-year">2026 丙午 <span class="rt-tag hot">状态回暖</span></div><div class="rt-gz">成因：丙午火旺，能温寒湿土金，改善木气受压。</div><div class="rt-desc">判断：适合恢复运动、调作息、提升表达与社交能量。建议：火旺之年别只熬夜冲成绩，要把体能一起养起来。</div></div></div><div class="rt-item"><div class="rt-line"><div class="rt-dot high"></div><div class="rt-connector"></div></div><div class="rt-content"><div class="rt-year">2027-2029 <span class="rt-tag warm">压力高峰</span></div><div class="rt-gz">成因：未土加重脾胃湿困，申冲寅动筋骨，酉金强化呼吸皮肤与审核压力。</div><div class="rt-desc">判断：申请、家庭沟通、材料审核、迁移压力叠加。建议：重点守护脾胃、睡眠、皮肤、呼吸道、焦虑和肩颈。</div></div></div><div class="rt-item"><div class="rt-line"><div class="rt-dot mid"></div></div><div class="rt-content"><div class="rt-year">2031-2033 <span class="rt-tag">换运调适</span></div><div class="rt-gz">成因：戊戌运初土重，壬子癸丑流年又引印星与海外制度。</div><div class="rt-desc">判断：换环境后要重建生活节律。建议：若读研或长期海外，应尽早建立医疗保险、运动习惯与支持系统。</div></div></div></div></div></section>
+
+<section class="section"><div class="sec-hd"><div class="sec-num">拾肆</div><div class="sec-ti-wrap"><div class="sec-ti">大运与流年：从庚子远水，到丙申驿马</div><div class="sec-en">LUCK CYCLES · ANNUAL TIMING</div><div class="sec-intro">大运按你确认的信息：2007辛丑，2011开始庚子。大运定十年气候，流年定具体触发；当前己亥运是把现实规划与海外学业接起来的关键运，亥水为印比暗助，能引动学历、远方、语言、导师与制度通道。</div></div></div><div class="chart-wrap"><div class="chart-title" style="color:var(--pb); font-size:0.9rem">宏观势能：一生大运轨迹折线图</div><div class="chart-inner"><canvas id="fortuneChart" role="img" aria-label="大运势能折线图"></canvas></div></div><div class="yun-grid"><div class="yun-card"><div class="yun-age">2007</div><div class="yun-stem"><span class="c-metal">辛</span><span class="c-earth">丑</span></div><div class="yun-desc">幼运官财早显，规则、家庭要求、现实意识形成得早。它让你比同龄人更早知道“要达标”，也容易早熟。</div></div><div class="yun-card"><div class="yun-age">2011-2020</div><div class="yun-stem"><span class="c-metal">庚</span><span class="c-water">子</span></div><div class="yun-desc">杀印相生，学习推动力强，敏感度也高。子水引印，适合打基础、学语言、建立规则感。</div></div><div class="yun-card current"><div class="yun-age">2021-2030</div><div class="yun-stem"><span class="c-earth">己</span><span class="c-water">亥</span></div><div class="yun-desc">当前大运。己土现实规划，亥水暗引远方与学历，是移民倾向最高关键运。2028申冲寅，动象最明显。</div></div><div class="yun-card"><div class="yun-age">2031-2040</div><div class="yun-stem"><span class="c-earth">戊</span><span class="c-earth">戌</span></div><div class="yun-desc">土重落地，责任增加。适合稳定身份、学历、第一阶段事业；不宜过度保守，否则会被现实拖住。</div></div><div class="yun-card"><div class="yun-age">2041-2050</div><div class="yun-stem"><span class="c-fire">丁</span><span class="c-metal">酉</span></div><div class="yun-desc">输出与规则并见，事业名声可起。丁火为表达，酉金为平台，适合专业影响力与正式身份并行。</div></div><div class="yun-card"><div class="yun-age">2051-2060</div><div class="yun-stem"><span class="c-fire">丙</span><span class="c-metal">申</span></div><div class="yun-desc">食神透、申冲寅，跨国跨界与职业大转折明显。此运不是安静守成，而是再一次打开地图。</div></div></div><div class="chart-wrap" style="margin-top:36px"><div class="chart-title" style="color:var(--fire); font-size:0.9rem">微观势能：近十年流年波动折线图（2025-2034）</div><div class="chart-inner"><canvas id="liunianChart" role="img" aria-label="近十年流年势能图"></canvas></div></div><div class="yun-grid" style="margin-top:20px"><div class="yun-card annual-card element-wood"><div class="yun-age gz-year"><span class="year-num">2025</span><span class="stem c-wood">乙</span><span class="branch c-fire">巳</span></div><div class="yun-desc"><strong style="color:var(--wood)">木火预热。</strong>适合试考语言、定专业方向、整理活动与作品材料；巳中庚金带审核，文件需留版本。</div></div><div class="yun-card annual-card element-fire annual-current"><div class="yun-age gz-year"><span class="year-num">2026</span><span class="stem c-fire">丙</span><span class="branch c-fire">午</span></div><div class="yun-desc"><strong style="color:var(--fire)">火旺解寒。</strong>语言、面试、文书、竞赛最宜发力，是学业表达和可见度上升点。</div></div><div class="yun-card annual-card element-fire"><div class="yun-age gz-year"><span class="year-num">2027</span><span class="stem c-fire">丁</span><span class="branch c-earth">未</span></div><div class="yun-desc"><strong style="color:var(--earth)">未库重启。</strong>预算、家庭沟通、推荐人、国家备选和住宿安排必须落表。</div></div><div class="yun-card annual-card element-earth annual-peak"><div class="yun-age gz-year"><span class="year-num">2028</span><span class="stem c-earth">戊</span><span class="branch c-metal">申</span></div><div class="yun-desc"><strong style="color:var(--fire)">申冲寅。</strong>迁移、交换、录取、签证、转专业最强窗口，同时防手续反复和身体透支。</div></div><div class="yun-card annual-card element-earth"><div class="yun-age gz-year"><span class="year-num">2029</span><span class="stem c-earth">己</span><span class="branch c-metal">酉</span></div><div class="yun-desc"><strong style="color:var(--metal)">官星审核。</strong>利正式结果、录取、签证、资格确认；忌单一押注，宜保留备选。</div></div><div class="yun-card annual-card element-metal"><div class="yun-age gz-year"><span class="year-num">2030</span><span class="stem c-metal">庚</span><span class="branch c-earth">戌</span></div><div class="yun-desc"><strong style="color:var(--earth)">戌库落地。</strong>现实成本、身份稳定、住宿合同、家庭期待集中收口，凡事留证。</div></div><div class="yun-card annual-card element-metal"><div class="yun-age gz-year"><span class="year-num">2031</span><span class="stem c-metal">辛</span><span class="branch c-water">亥</span></div><div class="yun-desc"><strong style="color:var(--water)">换运交界。</strong>戊戌运开端，亥水仍引学历远方，适合重新定位专业与城市。</div></div><div class="yun-card annual-card element-water"><div class="yun-age gz-year"><span class="year-num">2032</span><span class="stem c-water">壬</span><span class="branch c-water">子</span></div><div class="yun-desc"><strong style="color:var(--water)">印星旺。</strong>硕士、研究、导师、奖学金、长期身份规划再开门，是第二轮学业跃升点。</div></div><div class="yun-card annual-card element-water"><div class="yun-age gz-year"><span class="year-num">2033</span><span class="stem c-water">癸</span><span class="branch c-earth">丑</span></div><div class="yun-desc"><strong style="color:var(--earth)">印财并见。</strong>资格与资金并重，适合把深造、实习、居留路径做成闭环。</div></div><div class="yun-card annual-card element-wood"><div class="yun-age gz-year"><span class="year-num">2034</span><span class="stem c-wood">甲</span><span class="branch c-wood">寅</span></div><div class="yun-desc"><strong style="color:var(--wood)">日柱伏吟。</strong>自我重启、专业定位更清楚，但也容易较真内耗，宜以长期路线定心。</div></div></div><div class="chart-wrap" style="margin-top:36px"><div class="chart-title" style="color:var(--wood); font-size:0.9rem">双轨潮汐图：大运为彩色背景，流年为折线（迁移与学业窗口合参）</div><div class="chart-inner"><canvas id="combinedChart" role="img" aria-label="大运背景与流年折线综合图"></canvas></div></div><div class="dishi-grid" style="margin-top:20px"><div class="card"><div class="card-ti" style="color:var(--water)">大运背景线：己亥先高，戊戌后沉</div><p>浅蓝线代表十年气候。2025-2030仍在己亥大运，亥水引印，利学历、语言、海外制度与导师资源；2031进入戊戌大运后，土气加重，主题从“打开远方”转为“身份落地、现实承担、专业沉淀”。</p></div><div class="card"><div class="card-ti" style="color:var(--wood)">流年触发线：2028与2032两次抬头</div><p>绿色线代表具体年份触发。2028戊申高点来自申冲寅，是迁移与申请结果的强触发；2032壬子高点来自印星透出，更偏硕士、研究、奖学金、导师资源与长期身份规划。</p></div><div class="card"><div class="card-ti" style="color:var(--fire)">双轨同高：主动冲刺</div><p>当大运背景线与流年线同时偏高，说明外部制度与当年触发同向，应主动投递、面试、申请、迁移，不宜犹豫。2026-2028属于这种“能打开门”的阶段。</p></div><div class="card"><div class="card-ti" style="color:var(--earth)">双轨错位：先稳后动</div><p>当流年高而大运背景转沉，代表有机会但现实成本变重。2032-2034虽有印星机会，但戊戌大运土重，必须同步处理资金、身份、合同、住处与身体节律。</p></div></div><div class="taisui-box"><h3>合参结论</h3><p>2025-2030仍在己亥大运，亥水暗助远方与学历，但己土也要求你把钱、材料、家庭沟通与身份路径做实。2028戊申是第一峰值，不是因为一切都轻松，而是因为“冲”会把人从原位置推出来；2029己酉负责审核与确认；2030庚戌负责现实落地。2031换戊戌大运后土重，若前期已经出去，便是稳定身份与专业；若尚未出去，则2032壬子、2033癸丑仍能以印星学历再开一次门。</p></div></section>
+
+<section class="section"><div class="sec-hd"><div class="sec-num">拾伍</div><div class="sec-ti-wrap"><div class="sec-ti">近期关键流年深度速查（2025—2028）</div><div class="sec-en">ANNUAL PILLAR FORECAST 2025-2028</div><div class="sec-intro">四年之内，包含木火预热、火旺破寒、未库加压、申冲迁移四个核心节点。将散落在各章节的流年信息汇总于此，便于你按年份核对学业、移民倾向、事业与感情节奏。</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px"><div style="border:1px solid rgba(122,222,148,0.35);border-radius:6px;overflow:hidden;backdrop-filter:blur(20px)"><div style="background:rgba(122,222,148,0.1);padding:18px 22px;border-bottom:1px solid rgba(122,222,148,0.25)"><div style="font-family:'Ma Shan Zheng',cursive;font-size:1.5rem;color:var(--wood);margin-bottom:4px">2025年 · 乙巳年</div><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.68rem;color:rgba(122,222,148,0.85);letter-spacing:0.15em">木火预热 · 方向试探 · 文书起笔</div></div><div style="padding:22px"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px;text-align:center"><div style="background:rgba(5,10,6,0.5);border:1px solid rgba(90,184,108,0.15);padding:10px;border-radius:4px"><div style="font-size:0.58rem;color:rgba(230,250,235,0.5);font-family:'Noto Sans SC',sans-serif;margin-bottom:4px">学业运</div><div style="color:var(--wood);font-size:0.9rem;font-family:'Noto Sans SC',sans-serif">渐升</div></div><div style="background:rgba(5,10,6,0.5);border:1px solid rgba(90,184,108,0.15);padding:10px;border-radius:4px"><div style="font-size:0.58rem;color:rgba(230,250,235,0.5);font-family:'Noto Sans SC',sans-serif;margin-bottom:4px">事业运</div><div style="color:var(--earth);font-size:0.9rem;font-family:'Noto Sans SC',sans-serif">打底</div></div><div style="background:rgba(5,10,6,0.5);border:1px solid rgba(90,184,108,0.15);padding:10px;border-radius:4px"><div style="font-size:0.58rem;color:rgba(230,250,235,0.5);font-family:'Noto Sans SC',sans-serif;margin-bottom:4px">感情运</div><div style="color:var(--fire);font-size:0.9rem;font-family:'Noto Sans SC',sans-serif">微动</div></div></div><p style="font-size:0.84rem;line-height:1.95;color:rgba(230,250,235,0.85);font-weight:300"><strong style="color:var(--wood)">核心格局：</strong>乙木为劫财，巳中藏丙戊庚，木火开始预热，能把原局寒土金压木之象打开一角。此年不是最终定局，而是方向试探、语言准备、文书起笔、专业信息搜集之年。巳火有助表达，但巳中庚金亦带竞争与审核，文件、合同、申请材料不可粗心。</p><div style="background:rgba(122,222,148,0.08);border-left:3px solid var(--wood);padding:10px 14px;border-radius:0 4px 4px 0;margin-top:12px"><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.72rem;color:var(--wood);margin-bottom:4px;font-weight:500">年度核心行动策略</div><div style="font-size:0.8rem;color:rgba(230,250,235,0.8);line-height:1.8">开始建立申请档案；试考语言；整理作品、论文、活动与推荐人名单；所有材料保留版本记录。</div></div></div></div><div style="border:1px solid rgba(232,108,79,0.45);border-radius:6px;overflow:hidden;backdrop-filter:blur(20px)"><div style="background:rgba(232,108,79,0.12);padding:18px 22px;border-bottom:1px solid rgba(232,108,79,0.3)"><div style="font-family:'Ma Shan Zheng',cursive;font-size:1.5rem;color:var(--fire);margin-bottom:4px">2026年 · 丙午年</div><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.68rem;color:rgba(232,108,79,0.85);letter-spacing:0.15em">火旺解寒 · 学业爆发 · 表达见光</div></div><div style="padding:22px"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px;text-align:center"><div style="background:rgba(5,10,6,0.5);border:1px solid rgba(232,108,79,0.25);padding:10px;border-radius:4px"><div style="font-size:0.58rem;color:rgba(230,250,235,0.5);font-family:'Noto Sans SC',sans-serif;margin-bottom:4px">学业运</div><div style="color:var(--fire);font-size:0.9rem;font-family:'Noto Sans SC',sans-serif">顶峰</div></div><div style="background:rgba(5,10,6,0.5);border:1px solid rgba(232,108,79,0.25);padding:10px;border-radius:4px"><div style="font-size:0.58rem;color:rgba(230,250,235,0.5);font-family:'Noto Sans SC',sans-serif;margin-bottom:4px">移民倾向</div><div style="color:var(--fire);font-size:0.9rem;font-family:'Noto Sans SC',sans-serif">启动</div></div><div style="background:rgba(5,10,6,0.5);border:1px solid rgba(232,108,79,0.25);padding:10px;border-radius:4px"><div style="font-size:0.58rem;color:rgba(230,250,235,0.5);font-family:'Noto Sans SC',sans-serif;margin-bottom:4px">感情运</div><div style="color:var(--wood);font-size:0.9rem;font-family:'Noto Sans SC',sans-serif">有光</div></div></div><p style="font-size:0.84rem;line-height:1.95;color:rgba(230,250,235,0.85);font-weight:300"><strong style="color:var(--fire)">核心格局：</strong>丙火透出，午火旺地，直接补足命局最需要的调候之火。火能温寒土、化官压、助表达，是语言考试、面试陈述、竞赛作品、申请文书最应发力的一年。感情上亦容易被看见，但桃花不宜压过学业主线。</p><div style="background:rgba(232,108,79,0.08);border-left:3px solid var(--fire);padding:10px 14px;border-radius:0 4px 4px 0;margin-top:12px"><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.72rem;color:var(--fire);margin-bottom:4px;font-weight:500">年度核心行动策略</div><div style="font-size:0.8rem;color:rgba(230,250,235,0.8);line-height:1.8">全力押注语言、GPA、项目表达与面试训练；主动展示能力；把“想出国”变成可审核的成绩与材料。</div></div></div></div><div style="border:1px solid rgba(196,176,148,0.35);border-radius:6px;overflow:hidden;backdrop-filter:blur(20px)"><div style="background:rgba(196,176,148,0.1);padding:18px 22px;border-bottom:1px solid rgba(196,176,148,0.25)"><div style="font-family:'Ma Shan Zheng',cursive;font-size:1.5rem;color:var(--earth);margin-bottom:4px">2027年 · 丁未年</div><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.68rem;color:rgba(196,176,148,0.85);letter-spacing:0.15em">未库重启 · 材料落地 · 现实加压</div></div><div style="padding:22px"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px;text-align:center"><div style="background:rgba(5,10,6,0.5);border:1px solid rgba(196,176,148,0.22);padding:10px;border-radius:4px"><div style="font-size:0.58rem;color:rgba(230,250,235,0.5);font-family:'Noto Sans SC',sans-serif;margin-bottom:4px">学业运</div><div style="color:var(--earth);font-size:0.9rem;font-family:'Noto Sans SC',sans-serif">落表</div></div><div style="background:rgba(5,10,6,0.5);border:1px solid rgba(196,176,148,0.22);padding:10px;border-radius:4px"><div style="font-size:0.58rem;color:rgba(230,250,235,0.5);font-family:'Noto Sans SC',sans-serif;margin-bottom:4px">财务运</div><div style="color:var(--earth);font-size:0.9rem;font-family:'Noto Sans SC',sans-serif">需核算</div></div><div style="background:rgba(5,10,6,0.5);border:1px solid rgba(196,176,148,0.22);padding:10px;border-radius:4px"><div style="font-size:0.58rem;color:rgba(230,250,235,0.5);font-family:'Noto Sans SC',sans-serif;margin-bottom:4px">感情运</div><div style="color:var(--wood);font-size:0.9rem;font-family:'Noto Sans SC',sans-serif">筛选</div></div></div><p style="font-size:0.84rem;line-height:1.95;color:rgba(230,250,235,0.85);font-weight:300"><strong style="color:var(--earth)">核心格局：</strong>丁火仍能温局，但未土入时柱，触动原局戌丑未三库。此年是材料、预算、家庭沟通、住宿、推荐人、国家备选集中落地的一年。未为木库，也代表你的成长计划开始入库成形，但压力会比2026更现实。</p><div style="background:rgba(196,176,148,0.08);border-left:3px solid var(--earth);padding:10px 14px;border-radius:0 4px 4px 0;margin-top:12px"><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.72rem;color:var(--earth);margin-bottom:4px;font-weight:500">年度核心行动策略</div><div style="font-size:0.8rem;color:rgba(230,250,235,0.8);line-height:1.8">做预算表、材料表、学校表、国家备选表；与家庭谈清资金与边界；感情上不拖泥带水。</div></div></div></div><div style="border:1px solid rgba(208,214,223,0.4);border-radius:6px;overflow:hidden;backdrop-filter:blur(20px)"><div style="background:rgba(208,214,223,0.08);padding:18px 22px;border-bottom:1px solid rgba(208,214,223,0.22)"><div style="font-family:'Ma Shan Zheng',cursive;font-size:1.5rem;color:var(--metal);margin-bottom:4px">2028年 · 戊申年</div><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.68rem;color:rgba(208,214,223,0.82);letter-spacing:0.15em">申冲寅 · 迁移主峰 · 身份洗牌</div></div><div style="padding:22px"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px;text-align:center"><div style="background:rgba(5,10,6,0.5);border:1px solid rgba(208,214,223,0.22);padding:10px;border-radius:4px"><div style="font-size:0.58rem;color:rgba(230,250,235,0.5);font-family:'Noto Sans SC',sans-serif;margin-bottom:4px">学业运</div><div style="color:var(--metal);font-size:0.9rem;font-family:'Noto Sans SC',sans-serif">跨越</div></div><div style="background:rgba(5,10,6,0.5);border:1px solid rgba(208,214,223,0.22);padding:10px;border-radius:4px"><div style="font-size:0.58rem;color:rgba(230,250,235,0.5);font-family:'Noto Sans SC',sans-serif;margin-bottom:4px">移民倾向</div><div style="color:var(--fire);font-size:0.9rem;font-family:'Noto Sans SC',sans-serif">高峰</div></div><div style="background:rgba(5,10,6,0.5);border:1px solid rgba(208,214,223,0.22);padding:10px;border-radius:4px"><div style="font-size:0.58rem;color:rgba(230,250,235,0.5);font-family:'Noto Sans SC',sans-serif;margin-bottom:4px">感情运</div><div style="color:var(--fire);font-size:0.9rem;font-family:'Noto Sans SC',sans-serif">洗牌</div></div></div><p style="font-size:0.84rem;line-height:1.95;color:rgba(230,250,235,0.85);font-weight:300"><strong style="color:var(--metal)">核心格局：</strong>戊申年，申冲日支寅。日支为自身根基、行动宫、配偶宫，冲则动，动则迁。此年极易对应海外入学、跨城市迁居、专业转换、签证结果、身份选择，也会对关系进行强筛选。申金带审核，戊土带成本，所以不是轻松之年，而是置换平台之年。</p><div style="background:rgba(232,108,79,0.1);border-left:3px solid var(--fire);padding:10px 14px;border-radius:0 4px 4px 0;margin-top:12px"><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.72rem;color:var(--fire);margin-bottom:4px;font-weight:500">年度核心防守策略</div><div style="font-size:0.8rem;color:rgba(230,250,235,0.8);line-height:1.8">主动迎接变化而非被动应对；年初完成材料、体检、资金证明、住宿备选；避免高风险运动与冲动签约；关系以是否支持迁移为准。</div></div></div></div></div></section><section class="section"><div class="sec-hd"><div class="sec-num">拾陆</div><div class="sec-ti-wrap"><div class="sec-ti">贵人速查年历：天乙双临，印星开门</div><div class="sec-en">NOBLE HELPERS</div><div class="sec-intro">贵人不一定是热闹社交，而是老师、顾问、推荐人、官方项目、学校制度和材料审核节点。《三命通会》以天乙为众贵之首，遇难有解，遇阻有门；此盘月支丑、时支未双见天乙，贵人多藏在正式流程与专业人士之中。</div></div></div><div class="guiren-grid"><div class="guiren-card"><div class="guiren-ti">天乙贵人 · 丑未</div><div class="guiren-body">成因：「甲戊庚见牛羊」，甲日以丑未为天乙。月时双见，说明学业申请、签证、导师推荐、官方流程常有可借之力。重要材料宜请专业人士复核，重要节点宜主动求教，不宜独自硬扛。</div></div><div class="guiren-card"><div class="guiren-ti">国印贵人</div><div class="guiren-body">国印多见，成绩单、证书、推荐信、官方项目就是贵人载体。材料越规范，越得国印之力；若文件混乱、口头承诺过多，反而损其吉象。</div></div><div class="guiren-card"><div class="guiren-ti">福星/德秀</div><div class="guiren-body">福星在日，德秀在月时，利口碑、文书、研究陈述和人格可信度。适合把个人品质、服务经历、长期兴趣写进申请叙事。</div></div></div><div class="card"><div class="card-ti">如何用好贵人：排期、认人、留证</div><p><strong>排期：</strong>重要考试、面试、签约、提交材料，优先靠近火旺、印旺、贵人引动的月份；2026利表达，2027利贵人落地，2032-2033利印星学历。</p><p><strong>认人：</strong>贵人往往不是替你决定的人，而是提醒你流程、帮你复核材料、愿意写推荐、提供信息差的人。你的盘宜尊重专业意见，尤其顾问、导师、教授、学校行政、签证律师等。</p><p><strong>留证：</strong>国印最怕材料散乱。邮件、证明、成绩、项目、合同、推荐信，都要留存，重要内容不要只靠口头。</p></div></section>
+
+<section class="section"><div class="sec-hd"><div class="sec-num">拾柒</div><div class="sec-ti-wrap"><div class="sec-ti">甲寅日柱·人格密码深度解码</div><div class="sec-en">DAY PILLAR · PERSONALITY CODE</div><div class="sec-intro">甲寅自坐禄地，如树有根，遇寒待阳。你不是没有主见，只是外在受官星规训，容易显得克制、懂事、怕出错；真正遇到关键选择时，甲寅日坐禄的主心骨会显出来。</div></div></div><div class="day-pillar-layout"><div class="day-pillar-main"><div class="quote">《滴天髓》论甲木，有参天、向阳、成材之意；甲木遇寅，为根气归禄。根既在身，则不宜长期困于寒土。</div><p>甲寅日不是漂浮之木，而是自带根基之木。你真正做决定时，底气会出来。移民倾向不是漂泊，而是换土壤；不是逃离责任，而是把责任放到更适合成长的制度里。</p><p>此日柱的核心不是“温顺听话”，而是“先观察规则，再决定如何突破”。月时双辛正官让你重标准、重名分、重审核；日坐寅禄则让你内心并不甘于长期被单一评价体系压住。故你的人生策略应是先拿资格，再换平台；先把材料做硬，再向外打开。</p></div><div class="day-pillar-side"><p><strong>人格总论：</strong>清醒现实，知道压力，也愿规划；越有表达舞台越亮，越有远方制度越能伸展。重大选择不宜只听稳定，也不宜只凭冲动，应以资料、资格、路径、资金、身份五项同看。</p><div class="day-pillar-points"><div class="day-point"><div class="card-ti" style="color:var(--wood)">优势面</div><p>临官坐日，自我恢复力强。越到关键关口，越能靠执行与韧性站住；遇到真正重要的申请、考试、迁移，你反而会比平时更清醒。</p></div><div class="day-point"><div class="card-ti" style="color:var(--fire)">开运面</div><p>丙火为表达与可见度。演讲、文书、面试、作品、语言成绩，是你把命局打开的火；越把能力公开展示，越能破寒土之滞。</p></div><div class="day-point"><div class="card-ti" style="color:var(--metal)">压力面</div><p>双辛正官让你怕错、怕不达标，也容易把外部标准内化成焦虑。要把标准外化成清单与截止日期，不要让它变成自我否定。</p></div><div class="day-point"><div class="card-ti" style="color:var(--water)">远方面</div><p>大溪水纳音与路旁土同现，适合在制度化远行中换土壤。远方不是无序漂泊，而是借学历、签证、专业平台完成身份重置。</p></div></div></div></div><div class="oppo-box"><h3>甲寅日的长期策略</h3><p>甲寅日最怕“根在，枝不展”。若长期处在评价单一、资源不足、表达被压住的环境，会表现为焦虑、拖延、内耗；一旦进入更清晰的学术制度、语言环境和专业平台，反而能显出自立能力。你的自信不是靠别人哄出来，而是靠一个个可验证成果建立出来。</p></div></section>
+
+<section class="section"><div class="sec-hd"><div class="sec-num">拾捌</div><div class="sec-ti-wrap"><div class="sec-ti">用神忌神·生活实战速查手册</div><div class="sec-en">FAVORABLE & UNFAVORABLE ELEMENTS · LIFE APPLICATION GUIDE</div><div class="sec-intro">命理的终极意义在于落地应用。此盘第一用火，第二用木，水印作桥；忌土金过重。以下把抽象五行转化为颜色、数字、方位、行业、居住、饮食、运动与日常能量校准。</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px"><div style="background:rgba(5,10,6,0.88);border:1px solid rgba(122,222,148,0.35);border-radius:6px;padding:30px;backdrop-filter:blur(24px)"><div class="card-ti" style="color:var(--wood);margin-bottom:20px">喜用神 · 顺势而行</div><div style="margin-bottom:18px"><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.8rem;color:var(--pb);margin-bottom:8px;font-weight:500">喜用颜色</div><div style="display:flex;gap:10px;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:rgba(232,108,79,0.15);border:1px solid rgba(232,108,79,0.4);font-size:0.78rem;color:#F0E1E1;font-family:'Noto Sans SC',sans-serif"><span style="width:10px;height:10px;background:#E86C4F;border-radius:50%;display:inline-block"></span>红橙暖色（火）</span><span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:rgba(122,222,148,0.15);border:1px solid rgba(122,222,148,0.4);font-size:0.78rem;color:#E1F0E1;font-family:'Noto Sans SC',sans-serif"><span style="width:10px;height:10px;background:#7ADE94;border-radius:50%;display:inline-block"></span>青绿色系（木）</span><span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:rgba(96,168,240,0.12);border:1px solid rgba(96,168,240,0.32);font-size:0.78rem;color:#E1ECF0;font-family:'Noto Sans SC',sans-serif"><span style="width:10px;height:10px;background:#60A8F0;border-radius:50%;display:inline-block"></span>少量清水蓝（印）</span></div></div><div style="margin-bottom:18px"><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.8rem;color:var(--pb);margin-bottom:8px;font-weight:500">喜用数字</div><div style="display:flex;gap:10px;flex-wrap:wrap"><span style="padding:6px 14px;border-radius:4px;background:rgba(232,108,79,0.15);border:1px solid rgba(232,108,79,0.35);font-size:0.82rem;color:#F0E1E1;font-family:'Noto Sans SC',sans-serif">2 · 7（火）</span><span style="padding:6px 14px;border-radius:4px;background:rgba(122,222,148,0.15);border:1px solid rgba(122,222,148,0.35);font-size:0.82rem;color:#E1F0E1;font-family:'Noto Sans SC',sans-serif">3 · 8（木）</span><span style="padding:6px 14px;border-radius:4px;background:rgba(96,168,240,0.12);border:1px solid rgba(96,168,240,0.3);font-size:0.82rem;color:#E1ECF0;font-family:'Noto Sans SC',sans-serif">1 · 6（水印少用）</span></div></div><div style="margin-bottom:18px"><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.8rem;color:var(--pb);margin-bottom:8px;font-weight:500">喜用方位</div><p style="font-size:0.82rem;line-height:1.8;color:rgba(230,250,235,0.85);font-weight:300">南方火旺为第一调候，东方、东南木旺为成长空间。工位、书桌、床头宜优先朝南、东南或东方；长期择城宜选日照、教育资源、语言环境与跨境制度兼具之地。</p></div><div><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.8rem;color:var(--pb);margin-bottom:8px;font-weight:500">喜用行业</div><ul class="strat-list"><li>教育研究、国际关系、公共政策、法律合规：官印成路，制度为桥。</li><li>文化传播、课程咨询、写作表达、新媒体知识产品：火来泄秀，才华可见。</li><li>心理/公共健康、社会科学、跨文化项目：水印承接，木火表达。</li><li>金融风控、审计咨询、数据治理：官财有序，适合正式资质路线。</li></ul></div></div><div style="background:rgba(5,10,6,0.88);border:1px solid rgba(208,214,223,0.25);border-radius:6px;padding:30px;backdrop-filter:blur(24px)"><div class="card-ti" style="color:rgba(208,214,223,0.85);margin-bottom:20px">忌神 · 逆势则滞</div><div style="margin-bottom:18px"><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.8rem;color:var(--metal);margin-bottom:8px;font-weight:500">忌用颜色</div><div style="display:flex;gap:10px;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:rgba(208,214,223,0.1);border:1px solid rgba(208,214,223,0.28);font-size:0.78rem;color:#E8EEF2;font-family:'Noto Sans SC',sans-serif"><span style="width:10px;height:10px;background:#D0D6DF;border-radius:50%;display:inline-block"></span>白银灰（金）</span><span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:rgba(196,176,148,0.12);border:1px solid rgba(196,176,148,0.32);font-size:0.78rem;color:#F0EAE1;font-family:'Noto Sans SC',sans-serif"><span style="width:10px;height:10px;background:#C4B094;border-radius:50%;display:inline-block"></span>厚重土色（土）</span><span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:rgba(96,168,240,0.08);border:1px solid rgba(96,168,240,0.22);font-size:0.78rem;color:#DDE8F0;font-family:'Noto Sans SC',sans-serif"><span style="width:10px;height:10px;background:#1F4E6A;border-radius:50%;display:inline-block"></span>大面积黑蓝（水寒）</span></div></div><div style="margin-bottom:18px"><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.8rem;color:var(--metal);margin-bottom:8px;font-weight:500">忌用数字</div><div style="display:flex;gap:10px;flex-wrap:wrap"><span style="padding:6px 14px;border-radius:4px;background:rgba(208,214,223,0.1);border:1px solid rgba(208,214,223,0.25);font-size:0.82rem;color:#E8EEF2;font-family:'Noto Sans SC',sans-serif">4 · 9（金）</span><span style="padding:6px 14px;border-radius:4px;background:rgba(196,176,148,0.12);border:1px solid rgba(196,176,148,0.3);font-size:0.82rem;color:#F0EAE1;font-family:'Noto Sans SC',sans-serif">0 · 5（土重）</span></div></div><div style="margin-bottom:18px"><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.8rem;color:var(--metal);margin-bottom:8px;font-weight:500">忌用方位</div><p style="font-size:0.82rem;line-height:1.8;color:rgba(230,250,235,0.85);font-weight:300">西方金旺克木，西北亦重规则与压力；北方水寒，若长期阴冷潮湿，会加重寒土困木。避免长期将床头、书桌朝正西或正北。</p></div><div><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.8rem;color:var(--metal);margin-bottom:8px;font-weight:500">忌入行业/环境</div><ul class="strat-list"><li>纯机械重复、强打卡但无成长路径的岗位：官星压木。</li><li>低温冷链、长期夜班、阴冷潮湿环境：加重寒湿。</li><li>重关系轻制度、承诺模糊的机构：损国印与正官之利。</li><li>只谈稳定、不看成长和身份路径的选择：土金过重，木气难伸。</li></ul></div></div></div><div class="oppo-box"><h3>补运法器与日常能量校准</h3><p><strong>佩戴与饰品：</strong>可用天然木质手串、绿色系晶石、暖调红橙色饰品作象意补木火；少用大面积白金白银冷色金属。饰品不替代行动，真正的补运是把表达、日照、运动、文书、证书做出来。</p><p><strong>居所风水：</strong>书房与工作区宜向阳，增加暖色灯、阔叶绿植、木质家具；房间避免过冷、过暗、过湿。重要材料区保持整洁，国印重的人最怕文件散乱。</p><p><strong>饮食调候：</strong>局象偏寒湿，宜温热熟食，少生冷寒凉。日常可用红茶、姜枣茶、热汤、规律早餐来补火护脾胃；申请季不要用咖啡和熬夜硬扛。</p><p><strong>运动调候：</strong>推荐日间快走、慢跑、林间徒步、瑜伽拉伸、轻力量训练。核心不是猛烈消耗，而是通过出汗、晒太阳、伸展筋骨来疏木、温火、化湿。</p></div></section>
+
+<section class="section"><div class="sec-hd"><div class="sec-num">拾玖</div><div class="sec-ti-wrap"><div class="sec-ti">六亲宫位与称骨诀：家宅厚土，远方开枝</div><div class="sec-en">KINSHIP PALACES · BONE WEIGHT</div><div class="sec-intro">六亲以关系模式论，不作尖锐断语。四柱分别对应祖辈父母、成长环境、自己与伴侣、未来子女/晚景；藏干十神则提示关系中的资源、规训、期待与支持方式。</div></div></div><div class="kin-grid"><div class="card" style="border-color:rgba(232,108,79,0.25)"><div class="card-ti" style="color:var(--fire)">年柱 · 丙戌 · 祖辈/早年家宅</div><p><strong>丙火食神透年：</strong>家族气质中有体面、表达、才艺或外在名声的一面，也代表早年环境并非完全冷硬，仍有一束火光可用。</p><p><strong>戌土偏财坐年：</strong>家宅厚土，重现实、规矩、稳定与面子。它给你安全壳，也容易让你感到地域与家庭期待的牵引。</p></div><div class="card" style="border-color:rgba(196,176,148,0.25)"><div class="card-ti" style="color:var(--earth)">月柱 · 辛丑 · 父母/成长环境宫</div><p><strong>辛金正官透月：</strong>成长环境重成绩、秩序、标准和正式认可。你从小容易被要求“懂事、规矩、达标”。</p><p><strong>丑土正财藏印：</strong>家庭对现实成本、教育投入、稳定路径较敏感。癸水藏于丑中，也说明学业与远方通道需要后天引发。</p></div><div class="card" style="border-color:rgba(122,222,148,0.3)"><div class="card-ti" style="color:var(--wood)">日柱 · 甲寅 · 自身与配偶宫</div><p><strong>甲寅日坐禄：</strong>你自身有根、有主心骨，真正到关键选择时并不软弱。移民倾向不是漂泊，而是换土壤。</p><p><strong>配偶宫在寅：</strong>伴侣宜能尊重你的成长与远方，不宜过度控制。关系若限制学业、城市与身份选择，反而不合盘意。</p></div><div class="card" style="border-color:rgba(208,214,223,0.28)"><div class="card-ti" style="color:var(--metal)">时柱 · 辛未 · 子女/晚景/事业归宿</div><p><strong>辛金正官透时：</strong>未来事业与晚景仍重正式身份、资格、专业名分。越往后越要靠制度平台和资质沉淀。</p><p><strong>未土正财含乙丁：</strong>晚运资源入库，既有现实资产，也有木火余气。后期适合把学历、身份、专业能力慢慢变成稳定生活质量。</p></div></div><div class="bone-wrap"><div class="bone-num-wrap"><div class="bone-num">二两九钱<span class="bone-unit">骨重</span></div><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.65rem;color:rgba(230,250,235,0.5);margin-top:10px;letter-spacing:0.1em">袁天罡称骨算命参阅 · 辅助民俗</div><div class="bone-breakdown"><div class="bone-item"><span class="bone-item-lbl">农历丙戌年</span><span class="bone-item-val">六钱</span></div><div class="bone-item"><span class="bone-item-lbl">腊月</span><span class="bone-item-val">五钱</span></div><div class="bone-item"><span class="bone-item-lbl">初二日</span><span class="bone-item-val">一两</span></div><div class="bone-item"><span class="bone-item-lbl">未时</span><span class="bone-item-val">八钱</span></div></div></div><div class="bone-body"><p><strong>换算逻辑：</strong>2007年1月20日14:20，节气在小寒之后、大寒当日，四柱排为丙戌年、辛丑月、甲寅日、辛未时；但称骨不直接取四柱十神，而以农历年月日时计数。此日仍在春节前，换算为农历丙戌年腊月初二未时：丙戌年六钱，腊月五钱，初二一两，未时八钱，合计二两九钱。</p><p><strong>真实分析：</strong>二两九钱在称骨体系里不属厚重享成之格，重在“早年费力、后运靠自立”。这与本盘三土成围、双辛正官、甲寅坐禄的结构相合：早年被规矩、家宅、学业标准与现实成本压住，不是没有福分，而是福分不以轻松得来，必须通过资质、学历、身份路径和远方平台逐步打开。</p><p><strong>落到此盘：</strong>若只看称骨，容易误作清贫辛苦；但八字中甲寅日坐禄，年干丙火透出，当前己亥运又引动印星远方，说明你不是弱到无所凭依，而是“先难后成、离土得伸”。称骨宜作底色参考，真正的应期仍以大运流年为准：2026火旺补局，2028申冲寅主迁移，2032印星再起，皆是把二两九钱的后成之象落到现实路径的节点。</p></div></div></section>
+
+<div class="verdict"><div class="verdict-divider" style="margin-bottom:36px;"><div class="verdict-kw" style="margin-bottom:0">寒土藏春</div></div><div class="verdict-body">此盘最深的意象，不在“寒”，而在“藏”。<br>戌、丑、未三土成围，辛金双透立规，早年所见多是门槛、标准、成本与责任；但甲寅日坐禄，根气自守，年上丙火未灭，寒土之下仍有春脉暗行。<br><br>所谓寒土藏春，不是命局清浅，也不是一生受困；它是一种先收后放、先压后成的结构。土让你早知现实，金让你敬畏规则，木让你不肯折断，火则决定你何时被看见。你真正的运势，不靠突然翻身，而靠把资格、语言、材料、作品、身份路径一层一层铺到可以承重。<br><br>因此，移民倾向不是逃离原局，而是顺应原局。甲木不宜久困寒湿厚土，必须借学历之印、制度之桥、远方之气，使根有新壤，枝有天光。2026火旺，是表达与申请能力被点亮；2028申冲寅，是地理位置与身份路径被推动；2032印星再起，是深造、导师与长期制度安排的第二次门。<br><br>你的高级之处，在于不是轻飘的自由，而是有秩序地远行；不是急切地证明自己，而是在沉默中完成筹备。待火至、待门开、待资料齐备，寒土不再是阻碍，而会成为承载春木向上生长的根基。</div><div class="verdict-seal" style="border-radius:4px;">命盘深度解读</div></div>
+<div class="footer"><div class="footer-logo">ZenCode</div><div class="footer-txt">本报告依据八字原局五行生克与岁运推演整理而成<br>引经：《穷通宝鉴》《滴天髓》《三命通会》《渊海子平》《子平真诠》《黄帝内经》<br>仅供命理研讨与个人规划参考，不构成投资、医学、法律或其他专业决策建议</div></div>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.card, .yun-card, .rt-item, .ss-item, .oppo-box, .bone-wrap, .wx-power-card, .video-box, .ss-col, .geo-col, .dayun-info-bar, .warn-box, .guiren-card, .yixiu-box').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(16px)';
+  el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+  observer.observe(el);
+});
+
+/* ══ 全局 tooltip ══ */
+const tooltip=document.getElementById('global-tooltip');
+function showTooltip(html,x,y){
+  tooltip.innerHTML=html;
+  const tx=Math.min(x+16,window.innerWidth-300),ty=Math.min(y+16,window.innerHeight-200);
+  tooltip.style.left=tx+'px';tooltip.style.top=ty+'px';tooltip.classList.add('active');
+}
+function hideTooltip(){tooltip.classList.remove('active');}
+document.addEventListener('mouseover',e=>{const a=e.target.closest('.anchor');if(a)showTooltip(a.getAttribute('data-text'),e.clientX,e.clientY);});
+document.addEventListener('mousemove',e=>{const a=e.target.closest('.anchor');if(a){tooltip.style.left=Math.min(e.clientX+16,window.innerWidth-300)+'px';tooltip.style.top=Math.min(e.clientY+16,window.innerHeight-200)+'px';}});
+document.addEventListener('mouseout',e=>{if(e.target.closest('.anchor'))hideTooltip();});
+
+/* ══ 五行矩阵 canvas ══ */
+(function(){
+  const cv=document.getElementById('wxCanvas');if(!cv)return;
+  const ctx=cv.getContext('2d');let W,H,T=0,hovered=-1;
+  const elements=[
+    {name:'金',label:'金·正官',color:'#D0D6DF',power:21,x:0,y:0,r:0,desc:'【偏强/规则】月时双辛透出，主审核、名校、证书、签证、身份与外界标准；利正规路径，也易形成压力。'},
+    {name:'水',label:'水·印星',color:'#60A8F0',power:8,x:0,y:0,r:0,desc:'【暗藏/桥梁】癸水藏丑，印星不透但可引，代表学历、导师、语言、制度通道与海外连接。'},
+    {name:'土',label:'土·财星',color:'#C4B094',power:32,x:0,y:0,r:0,desc:'【最重/现实】戌丑未三土围身，主家庭资源、资金成本、地域牵引、现实责任与落地压力。'},
+    {name:'木',label:'木·日主/禄根',color:'#7ADE94',power:23,x:0,y:0,r:0,desc:'【有根/成长】甲寅日坐禄，未藏乙木，说明你并非无根，只需要更宽的空间与更适合的土壤。'},
+    {name:'火',label:'火·食伤',color:'#E86C4F',power:16,x:0,y:0,r:0,desc:'【第一用神】丙火透年，寅戌未藏丁丙，主表达、考试、文书、面试、作品与可见度，是寒局破局之光。'}
+  ];
+  const rels=[[0,1,false],[1,3,false],[3,4,false],[4,2,false],[2,0,false],[0,3,true],[3,2,true],[2,1,true],[1,4,true],[4,0,true]];
+  function resize(){
+    const rect=cv.getBoundingClientRect();const dpr=devicePixelRatio||1;
+    W=cv.width=rect.width*dpr;
+    const ch=cv.parentElement&&cv.parentElement.offsetWidth<480?260:320;
+    H=cv.height=ch*dpr;cv.style.height=ch+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const rw=rect.width,cx=rw/2,cy=ch/2,rad=Math.min(rw,ch)*0.31;
+    elements.forEach((e,i)=>{const a=i*(Math.PI*2/5)-Math.PI/2;e.x=cx+Math.cos(a)*rad;e.y=cy+Math.sin(a)*rad;e.r=Math.sqrt(e.power)*3.5+13;});
+  }
+  function draw(){
+    const rw=cv.width/(devicePixelRatio||1),ch=cv.height/(devicePixelRatio||1);
+    ctx.clearRect(0,0,rw,ch);
+    rels.forEach(([f,t,ke])=>{
+      const a=elements[f],b=elements[t];const pulse=Math.sin(T*0.03+(f+t))*0.3+0.7;
+      ctx.save();ctx.globalAlpha=0.42*pulse;ctx.strokeStyle=ke?'#C2C8D1':'#60A8F0';ctx.lineWidth=ke?1.8:1.3;
+      if(f===0&&t===1){ctx.strokeStyle='#60A8F0';ctx.lineWidth=3;ctx.globalAlpha=0.8;} 
+      if(f===1&&t===3){ctx.strokeStyle='#7ADE94';ctx.lineWidth=2;ctx.globalAlpha=0.6;} 
+      if(f===4&&t===0){ctx.strokeStyle='#E86C4F';ctx.lineWidth=2.5;ctx.globalAlpha=0.7;}
+      ctx.setLineDash(ke?[6,5]:[4,6]);ctx.lineDashOffset=-T*0.6;
+      const dx=b.x-a.x,dy=b.y-a.y,dist=Math.sqrt(dx*dx+dy*dy);
+      const sx=a.x+dx/dist*a.r,sy=a.y+dy/dist*a.r,ex=b.x-dx/dist*b.r,ey=b.y-dy/dist*b.r;
+      ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ex,ey);ctx.stroke();
+      const angle=Math.atan2(ey-sy,ex-sx);ctx.globalAlpha=0.62*pulse;ctx.setLineDash([]);ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-10*Math.cos(angle-0.4),ey-10*Math.sin(angle-0.4));ctx.moveTo(ex,ey);ctx.lineTo(ex-10*Math.cos(angle+0.4),ey-10*Math.sin(angle+0.4));ctx.stroke();
+      ctx.restore();
+    });
+    elements.forEach((e,i)=>{
+      const pulse=Math.sin(T*0.04+i*1.2)*0.05+1,isHov=hovered===i;
+      ctx.save();if(isHov){ctx.shadowColor=e.color;ctx.shadowBlur=22;}
+      const grd=ctx.createRadialGradient(e.x,e.y,0,e.x,e.y,e.r*pulse*2);
+      grd.addColorStop(0,e.color+'28');grd.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.globalAlpha=isHov?1:0.6;ctx.fillStyle=grd;ctx.beginPath();ctx.arc(e.x,e.y,e.r*pulse*2,0,Math.PI*2);ctx.fill();
+      ctx.globalAlpha=isHov?1:0.88;
+      ctx.fillStyle=e.color+'2A';ctx.strokeStyle=e.color;ctx.lineWidth=isHov?2.5:1.5;
+      ctx.beginPath();ctx.arc(e.x,e.y,e.r*pulse,0,Math.PI*2);ctx.fill();ctx.stroke();
+      ctx.globalAlpha=1;ctx.fillStyle='#F2E6D8';
+      ctx.font=`bold ${e.r*0.82}px Ma Shan Zheng,serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(e.name,e.x,e.y);
+      ctx.font='12px Noto Sans SC,sans-serif';ctx.fillStyle=e.color;ctx.globalAlpha=0.88;ctx.fillText(e.power+'%',e.x,e.y+e.r+14);
+      ctx.restore();
+    });
+  }
+  function getHitIndex(mx,my){let hit=-1;elements.forEach((el,i)=>{const dx=mx-el.x,dy=my-el.y;if(Math.sqrt(dx*dx+dy*dy)<el.r+12)hit=i;});return hit;}
+  cv.addEventListener('mousemove',e=>{
+    const rect=cv.getBoundingClientRect();const mx=e.clientX-rect.left,my=e.clientY-rect.top;
+    const hit=getHitIndex(mx,my);hovered=hit;
+    if(hit>=0){const el=elements[hit];showTooltip(`<strong style="color:${el.color};font-size:1rem;display:block;margin-bottom:6px">${el.label}</strong>${el.desc}`,e.clientX,e.clientY);}else hideTooltip();
+    cv.style.cursor=hit>=0?'pointer':'default';
+  });
+  cv.addEventListener('mouseleave',()=>{hovered=-1;hideTooltip();});
+  cv.addEventListener('touchstart',e=>{
+    e.preventDefault();const touch=e.touches[0];const rect=cv.getBoundingClientRect();
+    const mx=touch.clientX-rect.left,my=touch.clientY-rect.top;const hit=getHitIndex(mx,my);
+    hovered=hit;if(hit>=0){const el=elements[hit];showTooltip(`<strong style="color:${el.color};font-size:1rem;display:block;margin-bottom:6px">${el.label}</strong>${el.desc}`,touch.clientX,touch.clientY);}
+  },{passive:false});
+  cv.addEventListener('touchend',()=>{hovered=-1;setTimeout(hideTooltip,1500);});
+  function loop(){T++;draw();requestAnimationFrame(loop);}
+  const ro=new ResizeObserver(()=>{ctx.setTransform(1,0,0,1,0,0);resize();});
+  ro.observe(cv);resize();loop();
+})();
+
+/* ══ 大运折线图 ══ */
+(function(){
+  const canvas=document.getElementById('fortuneChart');
+  if(!canvas||typeof Chart==='undefined')return;
+  const data=[
+    {yr:2007,lbl:'辛丑幼运',score:4.8,desc:'官财早显，童年规则感强，环境要求多。'},
+    {yr:2011,lbl:'庚子大运',score:6.2,desc:'杀印相生，学习推动大，敏感且早熟。'},
+    {yr:2021,lbl:'己亥大运★当前',score:7.8,desc:'正财透，亥水印比暗助。现实规划与远行学业并行，是移民倾向最关键的大运。'},
+    {yr:2031,lbl:'戊戌大运',score:5.8,desc:'土重落地，现实责任增加，适合沉淀身份、学历与第一阶段事业。'},
+    {yr:2041,lbl:'丁酉大运',score:7.2,desc:'伤官透而官星强，输出与规则碰撞，事业名声可起，也要守边界。'},
+    {yr:2051,lbl:'丙申大运★驿马',score:8.8,desc:'食神透、申冲寅，跨国跨界与职业大转折明显。'}
+  ];
+  const nowIdx=2; 
+  const customPlugin={
+    id:'customLine',
+    afterEvent:(chart,args)=>{
+      const{event}=args;
+      if(event.type==='mouseout'){hideTooltip();return;}
+      if(event.type!=='mousemove')return;
+      const pts=chart.getElementsAtEventForMode(event,'nearest',{intersect:false},true);
+      if(pts.length){
+        const i=pts[0].index,d=data[i];
+        showTooltip(
+          `<strong style="color:#60A8F0;font-size:0.95rem;display:block;margin-bottom:6px">${d.yr}年起 · ${d.lbl}</strong><span style="color:#E86C4F;font-weight:600">综合势能：${d.score.toFixed(1)}</span><br><span style="color:rgba(230,250,235,0.85);font-size:0.8rem;line-height:1.7;display:inline-block;margin-top:6px">${d.desc}</span>`,
+          chart.canvas.getBoundingClientRect().left+event.x+18,
+          chart.canvas.getBoundingClientRect().top+event.y-90
+        );
+      }else hideTooltip();
+    },
+    afterDraw:(chart)=>{
+      if(nowIdx<0)return;
+      const pt=chart.getDatasetMeta(0).data[nowIdx];
+      const c2=chart.ctx,{top,bottom}=chart.chartArea;
+      c2.save();c2.setLineDash([4,4]);c2.strokeStyle='rgba(96,168,240,0.8)';c2.lineWidth=1.5;
+      c2.beginPath();c2.moveTo(pt.x,top);c2.lineTo(pt.x,bottom);c2.stroke();
+      c2.fillStyle='rgba(96,168,240,0.95)';c2.font='bold 11px Noto Sans SC';c2.textAlign='center';
+      c2.fillText('▼ 当前 己亥',pt.x,top-10);c2.restore();
+    }
+  };
+  new Chart(canvas,{
+    type:'line',
+    data:{
+      labels:data.map(d=>d.yr+''),
+      datasets:[{
+        label:'势能指数',
+        data:data.map(d=>d.score),
+        borderColor:'#60A8F0',
+        backgroundColor:(ctx)=>{
+          const g=ctx.chart.ctx.createLinearGradient(0,0,0,ctx.chart.height);
+          g.addColorStop(0,'rgba(96,168,240,0.35)');g.addColorStop(1,'rgba(96,168,240,0.02)');return g;
+        },
+        borderWidth:2,fill:true,tension:0.4,
+        pointBackgroundColor:data.map(d=>d.yr===2049?'#60A8F0':'#020503'),
+        pointBorderColor:data.map((d,i)=>{
+          if(d.yr===2049)return '#E6F5EA';
+          if(i===nowIdx)return'rgba(96,168,240,0.9)';
+          return'rgba(96,168,240,0.8)';
+        }),
+        pointRadius:data.map((d,i)=>d.yr===2049?7:(i===nowIdx?6:4)),
+        pointHoverRadius:8,
+        pointBorderWidth:data.map((d,i)=>d.yr===2049?2.5:(i===nowIdx?2.5:1.5))
+      }]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:false},tooltip:{enabled:false}},
+      scales:{
+        x:{grid:{color:'rgba(230,250,235,0.04)'},ticks:{color:'rgba(230,250,235,0.5)',font:{family:'Noto Sans SC',size:10},maxRotation:45,autoSkip:true,maxTicksLimit:8},border:{display:false}},
+        y:{min:2,max:10.5,grid:{color:'rgba(230,250,235,0.04)'},ticks:{color:'rgba(230,250,235,0.5)',font:{family:'Noto Sans SC',size:10},stepSize:1},border:{display:false}}
+      }
+    },
+    plugins:[customPlugin]
+  });
+})();
+
+/* ══ 流年折线图 ══ */
+(function(){
+  const canvas=document.getElementById('liunianChart');
+  if(!canvas||typeof Chart==='undefined')return;
+  const lnData=[
+    {yr:2025, lbl:'乙巳', score:6.6, desc:'木火渐起，适合准备语言、竞赛、文书与方向选择。'},
+    {yr:2026, lbl:'丙午', score:8.4, desc:'火旺成势，考试表达、申请材料、作品可见度提升。'},
+    {yr:2027, lbl:'丁未', score:6.2, desc:'未土动时柱，情绪与规则摩擦，材料和沟通要稳。'},
+    {yr:2028, lbl:'戊申', score:9.0, desc:'申冲日支寅，驿马启动，移民倾向第一高概率窗口。'},
+    {yr:2029, lbl:'己酉', score:7.6, desc:'官星审核，利录取、签证、正式身份，也带心理压力。'},
+    {yr:2030, lbl:'庚戌', score:5.8, desc:'现实落地与成本压力，需稳住资金、住处、身份。'},
+    {yr:2031, lbl:'辛亥', score:6.9, desc:'换运交界，亥水引印，适合调整方向。'},
+    {yr:2032, lbl:'壬子', score:8.5, desc:'印星旺，利硕士、研究、奖学金与导师资源。'},
+    {yr:2033, lbl:'癸丑', score:7.3, desc:'印财并见，资格与资金并重，适合长期身份规划。'},
+    {yr:2034, lbl:'甲寅', score:8.0, desc:'伏吟日柱，自我重启，专业路线更清楚。'}
+  ];
+  const nowIdx=3; // 2028
+  const lnPlugin={
+    id:'lnLine',
+    afterEvent:(chart,args)=>{
+      const{event}=args;
+      if(event.type==='mouseout'){hideTooltip();return;}
+      if(event.type!=='mousemove')return;
+      const pts=chart.getElementsAtEventForMode(event,'nearest',{intersect:false},true);
+      if(pts.length){
+        const i=pts[0].index,d=lnData[i];
+        showTooltip(
+          `<strong style="color:#E86C4F;font-size:0.95rem;display:block;margin-bottom:6px">${d.yr}年 · ${d.lbl}</strong><span style="color:#7ADE94;font-weight:600">流年势能：${d.score.toFixed(1)}</span><br><span style="color:rgba(230,250,235,0.85);font-size:0.8rem;line-height:1.7;display:inline-block;margin-top:6px">${d.desc}</span>`,
+          chart.canvas.getBoundingClientRect().left+event.x+18,
+          chart.canvas.getBoundingClientRect().top+event.y-90
+        );
+      }else hideTooltip();
+    },
+    afterDraw:(chart)=>{
+      if(nowIdx<0)return;
+      const pt=chart.getDatasetMeta(0).data[nowIdx];
+      const c2=chart.ctx,{top,bottom}=chart.chartArea;
+      c2.save();c2.setLineDash([4,4]);c2.strokeStyle='rgba(232,108,79,0.8)';c2.lineWidth=1.5;
+      c2.beginPath();c2.moveTo(pt.x,top);c2.lineTo(pt.x,bottom);c2.stroke();
+      c2.fillStyle='rgba(232,108,79,0.95)';c2.font='bold 11px Noto Sans SC';c2.textAlign='center';
+      c2.fillText('▼ 当前 2028',pt.x,top-10);c2.restore();
+    }
+  };
+  new Chart(canvas,{
+    type:'line',
+    data:{
+      labels:lnData.map(d=>d.yr+''),
+      datasets:[{
+        label:'流年势能',
+        data:lnData.map(d=>d.score),
+        borderColor:'#E86C4F',
+        backgroundColor:(ctx)=>{
+          const g=ctx.chart.ctx.createLinearGradient(0,0,0,ctx.chart.height);
+          g.addColorStop(0,'rgba(232,108,79,0.35)');g.addColorStop(1,'rgba(232,108,79,0.02)');return g;
+        },
+        borderWidth:2,fill:true,tension:0.4,
+        pointBackgroundColor:lnData.map(d=>d.yr===2026?'#E86C4F':'#020503'),
+        pointBorderColor:lnData.map((d,i)=>{
+          if(d.yr===2026)return '#F0E1E1';
+          if(i===nowIdx)return'rgba(232,108,79,0.9)';
+          return'rgba(232,108,79,0.8)';
+        }),
+        pointRadius:lnData.map((d,i)=>d.yr===2026?7:(i===nowIdx?6:4)),
+        pointHoverRadius:8,
+        pointBorderWidth:lnData.map((d,i)=>d.yr===2026?2.5:(i===nowIdx?2.5:1.5))
+      }]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:false},tooltip:{enabled:false}},
+      scales:{
+        x:{grid:{color:'rgba(230,250,235,0.04)'},ticks:{color:'rgba(230,250,235,0.5)',font:{family:'Noto Sans SC',size:10},maxRotation:45,autoSkip:true,maxTicksLimit:10},border:{display:false}},
+        y:{min:2,max:10.5,grid:{color:'rgba(230,250,235,0.04)'},ticks:{color:'rgba(230,250,235,0.5)',font:{family:'Noto Sans SC',size:10},stepSize:1},border:{display:false}}
+      }
+    },
+    plugins:[lnPlugin]
+  });
+})();
+
+
+/* ══ 双轨潮汐图：大运背景曲线 + 流年前景折线 ══ */
+(function(){
+  const canvas=document.getElementById('combinedChart');
+  if(!canvas||typeof Chart==='undefined')return;
+  const rows=[
+    {yr:2025,lbl:'乙巳',score:6.6,dayunScore:7.4,yun:'己亥',desc:'木火渐起，适合准备语言、竞赛、文书与方向选择。'},
+    {yr:2026,lbl:'丙午',score:8.4,dayunScore:7.8,yun:'己亥',desc:'火旺成势，考试表达、申请材料、作品可见度提升。'},
+    {yr:2027,lbl:'丁未',score:6.2,dayunScore:7.5,yun:'己亥',desc:'未土动时柱，材料、家庭沟通、预算与身心状态都要稳。'},
+    {yr:2028,lbl:'戊申',score:9.0,dayunScore:7.9,yun:'己亥',desc:'申冲日支寅，迁移与转场信号最强，是第一高概率窗口。'},
+    {yr:2029,lbl:'己酉',score:7.6,dayunScore:7.2,yun:'己亥',desc:'官星审核，利录取、签证、正式身份，也带心理压力。'},
+    {yr:2030,lbl:'庚戌',score:5.8,dayunScore:6.5,yun:'己亥',desc:'现实落地与成本压力，需稳住资金、住处、身份。'},
+    {yr:2031,lbl:'辛亥',score:6.9,dayunScore:5.9,yun:'戊戌',desc:'换运交界，亥水引印，适合调整方向与重新定位。'},
+    {yr:2032,lbl:'壬子',score:8.5,dayunScore:6.4,yun:'戊戌',desc:'印星旺，利硕士、研究、奖学金与导师资源。'},
+    {yr:2033,lbl:'癸丑',score:7.3,dayunScore:6.1,yun:'戊戌',desc:'印财并见，资格与资金并重，适合长期身份规划。'},
+    {yr:2034,lbl:'甲寅',score:8.0,dayunScore:6.6,yun:'戊戌',desc:'伏吟日柱，自我重启，专业路线更清楚。'}
+  ];
+  const bands=[
+    {from:2025,to:2030,label:'己亥大运背景：水印承学，远行开门',color:'rgba(96,168,240,0.08)',text:'#60A8F0'},
+    {from:2031,to:2034,label:'戊戌大运背景：厚土定局，身份落地',color:'rgba(196,176,148,0.08)',text:'#C4B094'}
+  ];
+  const bgPlugin={
+    id:'dayunDualTrackBackground',
+    getBandRect(chart,b){
+      const x=chart.scales.x;
+      const start=rows.findIndex(r=>r.yr===b.from),end=rows.findIndex(r=>r.yr===b.to);
+      if(start<0||end<0)return null;
+      const step=rows.length>1?Math.abs(x.getPixelForValue(1)-x.getPixelForValue(0)):40;
+      return {left:x.getPixelForValue(start)-step/2,right:x.getPixelForValue(end)+step/2};
+    },
+    beforeDatasetsDraw(chart){
+      const {ctx,chartArea}=chart;if(!chartArea)return;ctx.save();
+      bands.forEach(b=>{const rect=this.getBandRect(chart,b);if(!rect)return;ctx.fillStyle=b.color;ctx.fillRect(rect.left,chartArea.top,rect.right-rect.left,chartArea.bottom-chartArea.top);ctx.fillStyle=b.text;ctx.globalAlpha=.72;ctx.font='bold 11px Noto Sans SC';ctx.textAlign='center';ctx.fillText(b.label,(rect.left+rect.right)/2,chartArea.top+20);ctx.globalAlpha=1;});
+      const i=rows.findIndex(r=>r.yr===2028);if(i>=0){const px=chart.scales.x.getPixelForValue(i);ctx.setLineDash([4,5]);ctx.strokeStyle='rgba(232,108,79,0.72)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(px,chartArea.top+4);ctx.lineTo(px,chartArea.bottom);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba(232,108,79,0.95)';ctx.font='bold 11px Noto Sans SC';ctx.textAlign='center';ctx.fillText('2028 申冲寅',px,chartArea.top+40);}ctx.restore();
+    },
+    afterEvent(chart,args){const {event}=args;if(event.type==='mouseout'){hideTooltip();return;}if(event.type!=='mousemove')return;const pts=chart.getElementsAtEventForMode(event,'nearest',{intersect:false},true);if(pts.length){const d=rows[pts[0].index];showTooltip(`<strong style="color:#7ADE94;font-size:0.95rem;display:block;margin-bottom:6px">${d.yr}年 · ${d.lbl} · ${d.yun}大运</strong><span style="color:#60A8F0;font-weight:600">大运背景势能：${d.dayunScore.toFixed(1)}</span><br><span style="color:#E86C4F;font-weight:600">流年触发势能：${d.score.toFixed(1)}</span><br><span style="color:rgba(230,250,235,0.85);font-size:0.8rem;line-height:1.7;display:inline-block;margin-top:6px">${d.desc}</span>`,chart.canvas.getBoundingClientRect().left+event.x+18,chart.canvas.getBoundingClientRect().top+event.y-100);}else hideTooltip();}
+  };
+  new Chart(canvas,{type:'line',data:{labels:rows.map(d=>d.yr+''),datasets:[{label:'大运背景势能',data:rows.map(d=>d.dayunScore),borderColor:'rgba(96,168,240,0.45)',backgroundColor:(ctx)=>{const g=ctx.chart.ctx.createLinearGradient(0,0,0,ctx.chart.height);g.addColorStop(0,'rgba(96,168,240,0.18)');g.addColorStop(1,'rgba(96,168,240,0.02)');return g;},borderWidth:1.6,fill:true,tension:0.5,pointRadius:0,order:1},{label:'流年触发势能',data:rows.map(d=>d.score),borderColor:'#7ADE94',backgroundColor:'rgba(122,222,148,0.04)',borderWidth:2.8,fill:false,tension:0.38,pointBackgroundColor:rows.map(d=>d.yr===2028?'#E86C4F':'#020503'),pointBorderColor:rows.map(d=>d.yr===2028?'#F0E1E1':'rgba(122,222,148,0.95)'),pointRadius:rows.map(d=>d.yr===2028?7:4),pointHoverRadius:8,pointBorderWidth:2.2,order:0}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:true,labels:{color:'rgba(230,250,235,0.72)',boxWidth:10,font:{family:'Noto Sans SC',size:10}}},tooltip:{enabled:false}},scales:{x:{grid:{color:'rgba(230,250,235,0.04)'},ticks:{color:'rgba(230,250,235,0.55)',font:{family:'Noto Sans SC',size:10},maxRotation:45},border:{display:false}},y:{min:2,max:10.5,grid:{color:'rgba(230,250,235,0.04)'},ticks:{color:'rgba(230,250,235,0.55)',font:{family:'Noto Sans SC',size:10},stepSize:1},border:{display:false}}}},plugins:[bgPlugin]});
+})();
+/* ══ 本地兜底图表：外部 Chart.js 被拦截时启用 ══ */
+(function(){
+  if(typeof Chart!=='undefined')return;
+  const DPR=Math.max(1,Math.min(2,window.devicePixelRatio||1));
+  function fit(canvas){
+    const box=canvas.parentElement.getBoundingClientRect();
+    canvas.width=Math.max(300,Math.floor(box.width*DPR));
+    canvas.height=Math.max(220,Math.floor(box.height*DPR));
+    canvas.style.width=box.width+'px';
+    canvas.style.height=box.height+'px';
+    const ctx=canvas.getContext('2d');
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    return {ctx,w:box.width,h:box.height,p:{l:48,r:28,t:34,b:42}};
+  }
+  function xy(i,v,rows,w,h,p,min,max){
+    const x=p.l+(w-p.l-p.r)*(rows.length===1?0.5:i/(rows.length-1));
+    const y=p.t+(h-p.t-p.b)*(1-(v-min)/(max-min));
+    return {x,y};
+  }
+  function drawBase(ctx,w,h,p,titleColor){
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle='rgba(5,10,6,0.72)';
+    ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle='rgba(230,250,235,0.06)';
+    ctx.lineWidth=1;
+    for(let i=0;i<5;i++){
+      const y=p.t+(h-p.t-p.b)*i/4;
+      ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke();
+    }
+    ctx.strokeStyle='rgba(230,250,235,0.16)';
+    ctx.beginPath();ctx.moveTo(p.l,p.t);ctx.lineTo(p.l,h-p.b);ctx.lineTo(w-p.r,h-p.b);ctx.stroke();
+    ctx.fillStyle=titleColor||'rgba(122,222,148,.8)';
+    ctx.font='11px Noto Sans SC';
+    ctx.textAlign='left';
+    ctx.fillText('势能',8,p.t+4);
+  }
+  function drawSeries(ctx,w,h,p,rows,opt){
+    const min=opt.min||2,max=opt.max||10.5;
+    ctx.font='10px Noto Sans SC';
+    rows.forEach((d,i)=>{
+      const pt=xy(i,d.score,rows,w,h,p,min,max);
+      ctx.fillStyle='rgba(230,250,235,0.5)';
+      ctx.textAlign='center';
+      ctx.fillText(d.yr,pt.x,h-18);
+    });
+    const grad=ctx.createLinearGradient(0,p.t,0,h-p.b);
+    grad.addColorStop(0,opt.fill||'rgba(122,222,148,.28)');
+    grad.addColorStop(1,'rgba(122,222,148,0.02)');
+    ctx.beginPath();
+    rows.forEach((d,i)=>{const pt=xy(i,d.score,rows,w,h,p,min,max); if(i)ctx.lineTo(pt.x,pt.y); else ctx.moveTo(pt.x,pt.y);});
+    ctx.lineTo(w-p.r,h-p.b);ctx.lineTo(p.l,h-p.b);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+    ctx.beginPath();
+    rows.forEach((d,i)=>{
+      const pt=xy(i,d.score,rows,w,h,p,min,max);
+      if(i)ctx.lineTo(pt.x,pt.y); else ctx.moveTo(pt.x,pt.y);
+    });
+    ctx.strokeStyle=opt.color;ctx.lineWidth=2.4;ctx.stroke();
+    rows.forEach((d,i)=>{
+      const pt=xy(i,d.score,rows,w,h,p,min,max);
+      const hot=d.hot||d.yr===2028;
+      ctx.beginPath();ctx.arc(pt.x,pt.y,hot?6:4,0,Math.PI*2);
+      ctx.fillStyle=hot?'#E86C4F':'#020503';ctx.fill();
+      ctx.strokeStyle=hot?'#F0E1E1':opt.color;ctx.lineWidth=2;ctx.stroke();
+    });
+  }
+  function drawLine(canvas,rows,opt){
+    if(!canvas)return;
+    const {ctx,w,h,p}=fit(canvas);
+    drawBase(ctx,w,h,p,opt.color);
+    drawSeries(ctx,w,h,p,rows,opt);
+  }
+  function drawDual(canvas,rows,bands){
+    if(!canvas)return;
+    const {ctx,w,h,p}=fit(canvas);
+    const min=2,max=10.5,plotW=w-p.l-p.r,step=plotW/(rows.length-1);
+    drawBase(ctx,w,h,p,'#7ADE94');
+    bands.forEach(b=>{
+      const si=rows.findIndex(r=>r.yr===b.from),ei=rows.findIndex(r=>r.yr===b.to);
+      if(si<0||ei<0)return;
+      const left=p.l+si*step-step/2,right=p.l+ei*step+step/2;
+      ctx.fillStyle=b.bg;ctx.fillRect(left,p.t,right-left,h-p.t-p.b);
+      ctx.fillStyle=b.text;ctx.font='bold 11px Noto Sans SC';ctx.textAlign='center';ctx.fillText(b.label,(left+right)/2,p.t+20);
+    });
+    const grad=ctx.createLinearGradient(0,p.t,0,h-p.b);
+    grad.addColorStop(0,'rgba(96,168,240,.18)');grad.addColorStop(1,'rgba(96,168,240,.02)');
+    ctx.beginPath();
+    rows.forEach((d,i)=>{const pt=xy(i,d.dayunScore,rows,w,h,p,min,max); if(i)ctx.lineTo(pt.x,pt.y); else ctx.moveTo(pt.x,pt.y);});
+    ctx.lineTo(w-p.r,h-p.b);ctx.lineTo(p.l,h-p.b);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+    ctx.beginPath();
+    rows.forEach((d,i)=>{const pt=xy(i,d.dayunScore,rows,w,h,p,min,max); if(i)ctx.lineTo(pt.x,pt.y); else ctx.moveTo(pt.x,pt.y);});
+    ctx.strokeStyle='rgba(96,168,240,.55)';ctx.lineWidth=1.6;ctx.stroke();
+    drawSeries(ctx,w,h,p,rows,{color:'#7ADE94',fill:'rgba(122,222,148,0)',min,max});
+    const idx=rows.findIndex(r=>r.yr===2028);
+    if(idx>=0){
+      const pt=xy(idx,rows[idx].score,rows,w,h,p,min,max);
+      ctx.setLineDash([4,5]);ctx.strokeStyle='rgba(232,108,79,.72)';
+      ctx.beginPath();ctx.moveTo(pt.x,p.t+4);ctx.lineTo(pt.x,h-p.b);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle='#E86C4F';ctx.font='bold 11px Noto Sans SC';ctx.textAlign='center';ctx.fillText('2028 申冲寅',pt.x,p.t+40);
+    }
+  }  const fortune=[
+    {yr:2007,score:4.8},{yr:2011,score:5.7},{yr:2021,score:7.8,hot:true},{yr:2031,score:6.4},{yr:2041,score:7.2},{yr:2051,score:8.0}
+  ];
+  const years=[
+    {yr:2025,score:6.6,dayunScore:7.4},{yr:2026,score:8.4,dayunScore:7.8},{yr:2027,score:6.2,dayunScore:7.5},{yr:2028,score:9.0,dayunScore:7.9,hot:true},{yr:2029,score:7.6,dayunScore:7.2},{yr:2030,score:5.8,dayunScore:6.5},{yr:2031,score:6.9,dayunScore:5.9},{yr:2032,score:8.5,dayunScore:6.4},{yr:2033,score:7.3,dayunScore:6.1},{yr:2034,score:8.0,dayunScore:6.6}
+  ];
+  drawLine(document.getElementById('fortuneChart'),fortune,{color:'#60A8F0',fill:'rgba(96,168,240,.25)'});
+  drawLine(document.getElementById('liunianChart'),years,{color:'#E86C4F',fill:'rgba(232,108,79,.25)'});
+  drawDual(document.getElementById('combinedChart'),years,[
+    {from:2025,to:2030,label:'己亥大运背景：水印承学，远行开门',bg:'rgba(96,168,240,.08)',text:'#60A8F0'},
+    {from:2031,to:2034,label:'戊戌大运背景：厚土定局，身份落地',bg:'rgba(196,176,148,.08)',text:'#C4B094'}
+  ]);
+})();
+/* ══ 动态背景 (翠绿柳枝与林光) ══ */
+(function(){
+  const canvas = document.getElementById('bgCanvas');
+  const ctx2d = canvas.getContext('2d');
+  let W, H, time = 0;
+  let particles=[], willows=[], rays=[];
+
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    particles=[]; willows=[]; rays=[];
+    
+    for(let i=0;i<60;i++) particles.push({
+      x:Math.random()*W, y:Math.random()*H,
+      size:Math.random()*2+0.5, vx:(Math.random()-0.5)*0.4, vy:-Math.random()*0.35-0.1,
+      alpha:Math.random()*0.5+0.2, pulse:Math.random()*Math.PI*2
+    });
+    for(let i=0;i<10;i++) willows.push({
+      x:W*(i/9)+(Math.random()*40-20), len:H*0.55+Math.random()*H*0.2,
+      sway:Math.random()*100, thick:Math.random()*2+1
+    });
+    for(let i=0;i<4;i++) rays.push({
+      x:W*0.1+i*W*0.25+Math.random()*80, w:90+Math.random()*100, angle:0.25+Math.random()*0.15
+    });
+  }
+  window.addEventListener('resize', resize);
+
+  function drawFrame() {
+    time++;
+    ctx2d.clearRect(0, 0, W, H);
+
+    const fog = ctx2d.createLinearGradient(0,H*0.7,0,H);
+    fog.addColorStop(0,'rgba(20,60,25,0)'); fog.addColorStop(1,'rgba(10,40,15,0.3)');
+    ctx2d.fillStyle=fog; ctx2d.fillRect(0,0,W,H);
+
+    ctx2d.globalCompositeOperation='screen';
+    rays.forEach(r=>{
+      const grd=ctx2d.createLinearGradient(r.x,0,r.x+Math.cos(r.angle)*H,H);
+      grd.addColorStop(0,'rgba(180,255,160,0.08)');
+      grd.addColorStop(0.5,'rgba(180,255,160,0.03)');
+      grd.addColorStop(1,'rgba(180,255,160,0)');
+      ctx2d.fillStyle=grd; ctx2d.beginPath();
+      const hw=r.w/2;
+      ctx2d.moveTo(r.x-hw,0); ctx2d.lineTo(r.x+hw,0);
+      ctx2d.lineTo(r.x+hw+Math.cos(r.angle)*H,H); ctx2d.lineTo(r.x-hw+Math.cos(r.angle)*H,H);
+      ctx2d.fill();
+    });
+    ctx2d.globalCompositeOperation='source-over';
+
+    willows.forEach(w=>{
+      const sway=Math.sin(time*0.008+w.sway)*22;
+      ctx2d.beginPath(); ctx2d.moveTo(w.x,0);
+      ctx2d.quadraticCurveTo(w.x+sway*0.5,w.len*0.5,w.x+sway,w.len);
+      ctx2d.strokeStyle=`rgba(25,75,30,0.55)`; ctx2d.lineWidth=w.thick; ctx2d.stroke();
+      for(let j=0;j<5;j++){
+        const ty=w.len*(0.3+j*0.14), tx=w.x+sway*(ty/w.len), sway2=Math.sin(time*0.012+w.sway+j)*35;
+        ctx2d.beginPath(); ctx2d.moveTo(tx,ty);
+        ctx2d.quadraticCurveTo(tx+sway2*0.6,ty+60,tx+sway2,ty+110);
+        ctx2d.strokeStyle='rgba(80,160,80,0.25)'; ctx2d.lineWidth=0.8; ctx2d.stroke();
+      }
+    });
+
+    particles.forEach(p=>{
+      p.pulse+=0.018; const a=p.alpha*(0.5+0.5*Math.sin(p.pulse));
+      ctx2d.beginPath(); ctx2d.arc(p.x,p.y,p.size*(0.8+0.35*Math.sin(p.pulse)),0,Math.PI*2);
+      ctx2d.fillStyle=`rgba(200,255,180,${a})`;
+      ctx2d.shadowBlur=6; ctx2d.shadowColor='rgba(160,255,120,0.4)'; ctx2d.fill(); ctx2d.shadowBlur=0;
+      p.x+=p.vx+Math.sin(time*0.009+p.y*0.007)*0.8; p.y+=p.vy;
+      if(p.y<-10) p.y=H+10; if(p.x<-10) p.x=W+10; if(p.x>W+10) p.x=-10;
+    });
+
+    requestAnimationFrame(drawFrame);
+  }
+  
+  resize();
+  drawFrame();
+})();
+
+/* ══ 舒缓氛围音效 (自然木系) ══ */
+let audioCtx=null,audioReady=false,audSrc=null;
+function getAudioCtx(){const AC=window.AudioContext||window.webkitAudioContext;if(!audioCtx)audioCtx=new AC();return audioCtx;}
+
+function createNoise(ctx) {
+  const bufSize = ctx.sampleRate * 3;
+  const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+  for (let i=0; i<bufSize; i++) {
+    const w = Math.random()*2-1;
+    b0=0.99886*b0+w*0.0555179; b1=0.99332*b1+w*0.0750759;
+    b2=0.96900*b2+w*0.1538520; b3=0.86650*b3+w*0.3104856;
+    b4=0.55000*b4+w*0.5329522; b5=-0.7616*b5-w*0.0168980;
+    data[i] = (b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.11;
+    b6 = w*0.115926;
+  }
+  const src = ctx.createBufferSource();
+  src.buffer = buf; src.loop = true;
+  return src;
+}
+
+function playAmbientWood(){
+  const ctx = getAudioCtx();
+  if(ctx.state === 'suspended') ctx.resume();
+  if(audSrc) try { audSrc.stop(); } catch(e){} 
+
+  const master = ctx.createGain();
+  master.gain.setValueAtTime(0, ctx.currentTime);
+  master.gain.linearRampToValueAtTime(0.35, ctx.currentTime+1.5);
+  master.connect(ctx.destination);
+
+  const noise = createNoise(ctx);
+  const hp = ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=800; hp.Q.value=0.5;
+  noise.connect(hp); hp.connect(master);
+  
+  function chirp() {
+    if(ctx.state !== 'running') return;
+    const osc = ctx.createOscillator();
+    const g2 = ctx.createGain();
+    osc.frequency.value = 2200 + Math.random()*1400;
+    osc.type = 'sine';
+    g2.gain.setValueAtTime(0, ctx.currentTime);
+    g2.gain.linearRampToValueAtTime(0.18, ctx.currentTime+0.04);
+    g2.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.22);
+    osc.connect(g2); g2.connect(master);
+    osc.start(); osc.stop(ctx.currentTime+0.25);
+    setTimeout(chirp, 1800+Math.random()*3500);
+  }
+  chirp();
+  noise.start();
+
+  audSrc = { stop: () => { try { noise.stop(); } catch(e){} } };
+}
+
+const abtn=document.getElementById('audio-btn'),ahint=document.getElementById('audio-hint'),ahintClose=document.getElementById('audio-hint-close');
+if(ahintClose){ahintClose.addEventListener('click',e=>{e.stopPropagation();ahint.style.display='none';});}
+abtn.addEventListener('click',()=>{
+  if(!audioReady){
+    audioReady=true;if(ahint)ahint.style.display='none';
+    abtn.textContent='♫';abtn.title='点击暂停音效';
+    playAmbientWood();
+  }else{
+    const c=getAudioCtx();
+    if(c.state==='running'){c.suspend();abtn.textContent='♪';abtn.title='点击播放沉浸音效';}
+    else{c.resume();abtn.textContent='♫';abtn.title='点击暂停音效';}
+  }
+});
+</script>
+</body>
+</html>
+
